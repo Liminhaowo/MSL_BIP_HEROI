@@ -55,7 +55,7 @@ public static class Aula1Setup
         for (int i = 0; i < pilares.Length; i++)
             CriarCubo(forja, $"Pilar_{i + 1}", pilares[i], new Vector3(2f, 5f, 2f));
 
-        Light[] lights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+        Light[] lights = Object.FindObjectsByType<Light>();
         foreach (Light light in lights)
         {
             if (light.type == LightType.Directional)
@@ -153,18 +153,25 @@ public static class Aula1Setup
         if (walkClip == null) Debug.LogWarning("Clipe Andar não encontrado no FBX do Bip.");
         if (runClip == null) Debug.LogWarning("Clipe Correr não encontrado no FBX do Bip.");
 
-        root.defaultState = idle;
-
-        AnimatorState movimento = root.AddState("Movimento");
-        BlendTree tree = movimento.CreateBlendTree(out _);
-        tree.name = "Movimento";
+        controller.CreateBlendTreeInController("Movimento", out BlendTree tree, 0);
         tree.blendParameter = "Speed";
         tree.blendType = BlendTreeType.Simple1D;
-        tree.AddChild(idleClip, 0f);
-        tree.AddChild(walkClip, 0.5f);
-        tree.AddChild(runClip, 1f);
-        movimento.motion = tree;
-        root.defaultState = movimento;
+        if (idleClip != null)
+            tree.AddChild(idleClip, 0f);
+        if (walkClip != null)
+            tree.AddChild(walkClip, 0.5f);
+        if (runClip != null)
+            tree.AddChild(runClip, 1f);
+
+        foreach (ChildAnimatorState child in root.states)
+        {
+            if (child.state.name == "Movimento")
+            {
+                child.state.motion = tree;
+                root.defaultState = child.state;
+                break;
+            }
+        }
 
         PlayerMovement movement = bip.GetComponent<PlayerMovement>();
         if (movement != null)
