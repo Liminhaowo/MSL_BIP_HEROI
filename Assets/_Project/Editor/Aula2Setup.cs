@@ -269,7 +269,7 @@ public static class Aula2Setup
 
     private static Canvas GetOrCreateCanvas(string canvasName)
     {
-        Canvas canvas = Object.FindFirstObjectByType<Canvas>();
+        Canvas canvas = Object.FindAnyObjectByType<Canvas>();
         if (canvas != null)
             return canvas;
 
