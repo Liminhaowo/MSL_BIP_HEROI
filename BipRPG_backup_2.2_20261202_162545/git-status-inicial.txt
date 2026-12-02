@@ -1,0 +1,247 @@
+ M Assets/InputSystem_Actions.inputactions
+ M Assets/_Project/Art/Characters/FolderInfo.md
+ M Assets/_Project/Editor/Aula1Setup.cs
+ M Assets/_Project/Editor/Aula2Setup.cs
+ M Assets/_Project/Editor/Aula3Setup.cs
+ M Assets/_Project/Scripts/AI/SentinelAI.cs
+ M Assets/_Project/Scripts/Core/Health.cs
+ M Assets/_Project/Scripts/Core/Interactable.cs
+ M Assets/_Project/Scripts/Player/LightPulse.cs
+ M Assets/_Project/Scripts/Player/PlayerCombat.cs
+ M Assets/_Project/Scripts/Player/PlayerMovement.cs
+ M Assets/_Project/Scripts/UI/DialogueUI.cs
+ M Packages/packages-lock.json
+ M ProjectSettings/EditorBuildSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+ M ProjectSettings/TagManager.asset
+ M ProjectSettings/URPProjectSettings.asset
+?? "Assets/TextMesh Pro.meta"
+?? "Assets/TextMesh Pro/Fonts.meta"
+?? "Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt"
+?? "Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta"
+?? "Assets/TextMesh Pro/Fonts/LiberationSans.ttf"
+?? "Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta"
+?? "Assets/TextMesh Pro/Resources.meta"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials.meta"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"
+?? "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta"
+?? "Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt"
+?? "Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt.meta"
+?? "Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt"
+?? "Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt.meta"
+?? "Assets/TextMesh Pro/Resources/Style Sheets.meta"
+?? "Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset"
+?? "Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta"
+?? "Assets/TextMesh Pro/Resources/TMP Settings.asset"
+?? "Assets/TextMesh Pro/Resources/TMP Settings.asset.meta"
+?? "Assets/TextMesh Pro/Shaders.meta"
+?? "Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl"
+?? "Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF SSD SpaceWarp.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF SSD SpaceWarp.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF SpaceWarp.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF SpaceWarp.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD SpaceWarp.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD SpaceWarp.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SpaceWarp.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SpaceWarp.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader"
+?? "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader.meta"
+?? "Assets/TextMesh Pro/Shaders/TMPro.cginc"
+?? "Assets/TextMesh Pro/Shaders/TMPro.cginc.meta"
+?? "Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc"
+?? "Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta"
+?? "Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc"
+?? "Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta"
+?? "Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc"
+?? "Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta"
+?? Assets/_Project/Art/Characters/Bip.controller
+?? Assets/_Project/Art/Characters/Bip.controller.meta
+?? Assets/_Project/Art/Characters/Controllers.meta
+?? Assets/_Project/Art/Characters/Controllers/Bip.controller
+?? Assets/_Project/Art/Characters/Controllers/Bip.controller.meta
+?? Assets/_Project/Art/Characters/Controllers/Imperador_Rubro.controller
+?? Assets/_Project/Art/Characters/Controllers/Imperador_Rubro.controller.meta
+?? Assets/_Project/Art/Characters/Controllers/Sentinela_Rubra.controller
+?? Assets/_Project/Art/Characters/Controllers/Sentinela_Rubra.controller.meta
+?? Assets/_Project/Art/Characters/FBX_Animados.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running.fbx
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running.fbx.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running_metallic.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running_metallic.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running_normal.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running_normal.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running_roughness.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_animated_unity_humanoid_Running_roughness.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_character_unity_humanoid.fbx
+?? Assets/_Project/Art/Characters/FBX_Animados/Arcano_Lumen_Animation/Meshy_AI_Chibi_Mage_Robot_20261030_character_unity_humanoid.fbx.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running.fbx
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running.fbx.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running_metallic.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running_metallic.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running_normal.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running_normal.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running_roughness.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_animated_unity_humanoid_Running_roughness.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_character_unity_humanoid.fbx
+?? Assets/_Project/Art/Characters/FBX_Animados/Bip_Animation/Meshy_AI_Cute_Explorer_Robot_20261127_character_unity_humanoid.fbx.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running.fbx
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running.fbx.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running_metallic.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running_metallic.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running_normal.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running_normal.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running_roughness.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_animated_unity_humanoid_Running_roughness.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_character_unity_humanoid.fbx
+?? Assets/_Project/Art/Characters/FBX_Animados/Imperdor_Rubro_Animation/Meshy_AI_Chibi_Big_Boss_Robot_20261127_character_unity_humanoid.fbx.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running.fbx
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running.fbx.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running_metallic.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running_metallic.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running_normal.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running_normal.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running_roughness.png
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_animated_unity_humanoid_Running_roughness.png.meta
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_character_unity_humanoid.fbx
+?? Assets/_Project/Art/Characters/FBX_Animados/Sentinela_Rubro_Animation/Meshy_AI_Evil_Chibi_Robot_20261127_character_unity_humanoid.fbx.meta
+?? Assets/_Project/Data/Lumen_Intro.asset
+?? Assets/_Project/Data/Lumen_Intro.asset.meta
+?? Assets/_Project/Data/Main_NavMesh_Forja.asset
+?? Assets/_Project/Data/Main_NavMesh_Forja.asset.meta
+?? Assets/_Project/Data/Main_NavMesh_Patio.asset
+?? Assets/_Project/Data/Main_NavMesh_Patio.asset.meta
+?? Assets/_Project/Editor/Aula4Setup.cs
+?? Assets/_Project/Editor/Aula4Setup.cs.meta
+?? Assets/_Project/Editor/CampaignSetup.cs
+?? Assets/_Project/Editor/CampaignSetup.cs.meta
+?? Assets/_Project/Editor/CharacterShowcaseSetup.cs
+?? Assets/_Project/Editor/CharacterShowcaseSetup.cs.meta
+?? Assets/_Project/Editor/CombatRevisionSetup.cs
+?? Assets/_Project/Editor/CombatRevisionSetup.cs.meta
+?? Assets/_Project/Editor/Revision21Setup.cs
+?? Assets/_Project/Editor/Revision21Setup.cs.meta
+?? Assets/_Project/Materials/Characters.meta
+?? Assets/_Project/Materials/Characters/Arcano_Lumen.mat
+?? Assets/_Project/Materials/Characters/Arcano_Lumen.mat.meta
+?? Assets/_Project/Materials/Characters/Arcano_Lumen_MetallicSmoothness.png
+?? Assets/_Project/Materials/Characters/Arcano_Lumen_MetallicSmoothness.png.meta
+?? Assets/_Project/Materials/Characters/ArenaFloor.mat
+?? Assets/_Project/Materials/Characters/ArenaFloor.mat.meta
+?? Assets/_Project/Materials/Characters/ArenaWall.mat
+?? Assets/_Project/Materials/Characters/ArenaWall.mat.meta
+?? Assets/_Project/Materials/Characters/Bip.mat
+?? Assets/_Project/Materials/Characters/Bip.mat.meta
+?? Assets/_Project/Materials/Characters/Bip_MetallicSmoothness.png
+?? Assets/_Project/Materials/Characters/Bip_MetallicSmoothness.png.meta
+?? Assets/_Project/Materials/Characters/Imperador_Rubro.mat
+?? Assets/_Project/Materials/Characters/Imperador_Rubro.mat.meta
+?? Assets/_Project/Materials/Characters/Imperador_Rubro_MetallicSmoothness.png
+?? Assets/_Project/Materials/Characters/Imperador_Rubro_MetallicSmoothness.png.meta
+?? Assets/_Project/Materials/Characters/Nucleo.mat
+?? Assets/_Project/Materials/Characters/Nucleo.mat.meta
+?? Assets/_Project/Materials/Characters/Sentinela_Rubra.mat
+?? Assets/_Project/Materials/Characters/Sentinela_Rubra.mat.meta
+?? Assets/_Project/Materials/Characters/Sentinela_Rubra_MetallicSmoothness.png
+?? Assets/_Project/Materials/Characters/Sentinela_Rubra_MetallicSmoothness.png.meta
+?? Assets/_Project/Materials/Characters/SpikeWarning.mat
+?? Assets/_Project/Materials/Characters/SpikeWarning.mat.meta
+?? Assets/_Project/Materials/LightPulse.mat
+?? Assets/_Project/Materials/LightPulse.mat.meta
+?? Assets/_Project/Prefabs/Characters.meta
+?? Assets/_Project/Prefabs/Characters/Arcano_Lumen.prefab
+?? Assets/_Project/Prefabs/Characters/Arcano_Lumen.prefab.meta
+?? Assets/_Project/Prefabs/Characters/Bip.prefab
+?? Assets/_Project/Prefabs/Characters/Bip.prefab.meta
+?? Assets/_Project/Prefabs/Characters/Imperador_Rubro.prefab
+?? Assets/_Project/Prefabs/Characters/Imperador_Rubro.prefab.meta
+?? Assets/_Project/Prefabs/Characters/Nucleo.prefab
+?? Assets/_Project/Prefabs/Characters/Nucleo.prefab.meta
+?? Assets/_Project/Prefabs/Characters/SentinelaRubra.prefab
+?? Assets/_Project/Prefabs/Characters/SentinelaRubra.prefab.meta
+?? Assets/_Project/Prefabs/Characters/SpikeMarker.prefab
+?? Assets/_Project/Prefabs/Characters/SpikeMarker.prefab.meta
+?? Assets/_Project/Prefabs/LightPulse.prefab
+?? Assets/_Project/Prefabs/LightPulse.prefab.meta
+?? Assets/_Project/Scenes/CharacterShowcase.unity
+?? Assets/_Project/Scenes/CharacterShowcase.unity.meta
+?? Assets/_Project/Scenes/Main.unity
+?? Assets/_Project/Scenes/Main.unity.meta
+?? Assets/_Project/Scripts/AI/SentinelAlertGroup.cs
+?? Assets/_Project/Scripts/AI/SentinelAlertGroup.cs.meta
+?? Assets/_Project/Scripts/Boss/BossController.cs
+?? Assets/_Project/Scripts/Boss/BossController.cs.meta
+?? Assets/_Project/Scripts/Boss/BossState.cs
+?? Assets/_Project/Scripts/Boss/BossState.cs.meta
+?? Assets/_Project/Scripts/Boss/BossStates.cs
+?? Assets/_Project/Scripts/Boss/BossStates.cs.meta
+?? Assets/_Project/Scripts/Boss/BossTelegraph.cs
+?? Assets/_Project/Scripts/Boss/BossTelegraph.cs.meta
+?? Assets/_Project/Scripts/Boss/IState.cs
+?? Assets/_Project/Scripts/Boss/IState.cs.meta
+?? Assets/_Project/Scripts/Boss/SpikeMarker.cs
+?? Assets/_Project/Scripts/Boss/SpikeMarker.cs.meta
+?? Assets/_Project/Scripts/Core/IStunnable.cs
+?? Assets/_Project/Scripts/Core/IStunnable.cs.meta
+?? Assets/_Project/Scripts/Player/BipCamera.cs
+?? Assets/_Project/Scripts/Player/BipCamera.cs.meta
+?? Assets/_Project/Scripts/Player/CharacterShowcaseBootstrap.cs
+?? Assets/_Project/Scripts/Player/CharacterShowcaseBootstrap.cs.meta
+?? Assets/_Project/Scripts/Player/PlayerMeleeHitStateBehaviour.cs
+?? Assets/_Project/Scripts/Player/PlayerMeleeHitStateBehaviour.cs.meta
+?? Assets/_Project/Scripts/UI/CampaignStatus.cs
+?? Assets/_Project/Scripts/UI/CampaignStatus.cs.meta
+?? Assets/_Project/Scripts/UI/SentinelHealthDisplay.cs
+?? Assets/_Project/Scripts/UI/SentinelHealthDisplay.cs.meta

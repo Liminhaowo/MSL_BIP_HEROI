@@ -1,0 +1,610 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 42008)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 31028)
+VBCSCompiler prewarm took 25.98 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.10f1 (40e81493c67d) revision 4253716'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-25162930" at "2026-12-02T19:38:00.6314942Z"
+OS: 'Windows 11  (10.0.26300) ProfessionalEducation' Language: 'pt' Physical Memory: 16070 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-02T19:38:00Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 33580, path: "C:/Program Files/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.19.0'.
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-25162930"
+[Licensing::IpcConnector] LicenseClient-25162930 channel disconnected successfully.
+[Licensing::IpcConnector] Channel LicenseClient-25162930-1.19.0 doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 41504)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-25162930-1.19.0" at "2026-12-02T19:38:00.772106Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 41504, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              fe2e6aa5414a48788f0003d90cf3199e
+  Correlation Id:          3ccc454fe2adaf7e4321a53746df5530
+  External correlation Id: 6572205549863504919
+  Machine Id:              rErg9cvqmuWt3onxfkyBZKlZRd0=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-25162930-1.19.0" (connect: 0.06s, validation: 0.17s, handshake: 0.02s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-25162930-1.19.0-notifications" at "2026-12-02T19:38:00.9657614Z"
+[Licensing::Module] Connected to LicensingClient (PId: 41504, launch time: 0.01, total connection time: 0.26s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674291110841-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.34s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
+-batchmode
+-nographics
+-quit
+-projectPath
+C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG
+-executeMethod
+Revision22Setup.BatchBoss
+-logFile
+C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG_backup_2.2_20261202_162545\etapa2_imperador.log
+Successfully changed project path to: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG
+C:/Users/25162930/Downloads/Aula03-BipOHeroi_2.0/BipRPG
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [38668]  Target information:
+
+Player connection [38668]  * "[IP] 10.106.66.106 [Port] 55504 [Flags] 2 [Guid] 4081187981 [EditorId] 4081187981 [Version] 1048832 [Id] WindowsEditor(7,DSN1191321625) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [38668]  * "[IP] 172.30.112.1 [Port] 55504 [Flags] 2 [Guid] 4081187981 [EditorId] 4081187981 [Version] 1048832 [Id] WindowsEditor(7,DSN1191321625) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [38668]  * "[IP] 192.168.56.1 [Port] 55504 [Flags] 2 [Guid] 4081187981 [EditorId] 4081187981 [Version] 1048832 [Id] WindowsEditor(7,DSN1191321625) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [38668]  * "[IP] 172.16.0.2 [Port] 55504 [Flags] 2 [Guid] 4081187981 [EditorId] 4081187981 [Version] 1048832 [Id] WindowsEditor(7,DSN1191321625) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [38668] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [38668] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-48052" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 511d0c0415d1e19ddf9c6f2e9d6dc89c
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/25162930/Downloads/Aula03-BipOHeroi_2.0/BipRPGUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.10f1 (40e81493c67d)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/25162930/Downloads/Aula03-BipOHeroi_2.0/BipRPG/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56052
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.003080 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.720 seconds
+Domain Reload Profiling: 1281ms
+	BeginReloadAssembly (143ms)
+		CreateAndSetChildDomain (24ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (71ms)
+	LoadAllAssembliesAndSetupDomain (324ms)
+		LoadAssemblies (117ms)
+		TypeCache.Refresh (216ms)
+			TypeCache.ScanAssembly (202ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (721ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (125ms)
+			ProcessInitializeOnLoadAttributes (123ms)
+			ProcessInitializeOnLoadMethodAttributes (280ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 64 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.23.0-pre.1 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.ai.assistant@43cad7a9f577)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ai.navigation@2.0.17 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.ai.navigation@bb03111bde40)
+    com.unity.collab-proxy@2.14.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96)
+    com.unity.ide.rider@3.1.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.28 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.ide.visualstudio@b5edea5f33f4)
+    com.unity.inputsystem@1.20.1 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.pipeline@1.0.1 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.pipeline@c0af79690db1)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.dt.app-ui@2.3.1 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.dt.app-ui@825abfe5dc88)
+    com.unity.searcher@4.9.5 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.6.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.render-pipelines.universal@bb605c4bc710)
+    com.unity.ugui@2.6.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.ugui@e13c0366db78)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.render-pipelines.core@edeb2f5104db)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.shadergraph@807b608040c3)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.test-framework@1.8.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6)
+    com.unity.burst@2.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.collections@c70d71c1212e)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.2d.sprite@752945c75a6f)
+    com.unity.mathematics@1.4.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\PackageCache\com.unity.test-framework.performance@816c370aad5b)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/25162930/Downloads/Aula03-BipOHeroi_2.0/BipRPG
+DisplayProgressbar: Compiling Scripts
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/Users/25162930/Downloads/Aula03-BipOHeroi_2.0/BipRPG
+ExitCode: 4 Duration: 1s217ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+[1186/1561  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (1.18 seconds), 2 items updated, 1185 evaluated
+ExitCode: 0 Duration: 1s664ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/25162930/Downloads/Aula03-BipOHeroi_2.0/BipRPG
+ExitCode: 0 Duration: 2s627ms
+Finished compiling graph: 1565 nodes, 34166 flattened edges (28034 ToBuild, 256 ToUse), maximum node priority 1735
+[ 815/1561  0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp
+[1186/1561  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1553/1561  0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+[1554/1561  0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[1555/1561  1s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 151 defines and 378 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[1556/1561  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 149 defines and 399 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[1557/1561  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[1558/1561  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1559/1561  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[1560/1561  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (2.60 seconds), 10 items updated, 1561 evaluated
+Total cache size 266169716
+Total cache size after purge 266169716, took 00:00:00.4349811
+AssetDatabase: script compilation time: 6.488405s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 5.69 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 3.96 ms, found 5 plugins.
+Start HTTP server: port:7800
+Pipeline: Descriptor written to C:\Users\25162930\Downloads\Aula03-BipOHeroi_2.0\BipRPG\Library\Pipeline\.unity-pipeline-port
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.135 seconds
+Domain Reload Profiling: 3765ms
+	BeginReloadAssembly (262ms)
+		DisableScriptedObjects (35ms)
+		CreateAndSetChildDomain (55ms)
+	RebuildCommonClasses (9ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (92ms)
+	LoadAllAssembliesAndSetupDomain (1253ms)
+		LoadAssemblies (554ms)
+		TypeCache.Refresh (408ms)
+			TypeCache.ScanAssembly (385ms)
+		AnalyzeDomain (114ms)
+			BuildScriptInfoCaches (106ms)
+			ResolveRequiredComponents (6ms)
+	FinalizeReload (2136ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (137ms)
+			ProcessInitializeOnLoadAttributes (1141ms)
+			ProcessInitializeOnLoadMethodAttributes (275ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (23ms)
+Starting new worker id: 0 with log in C:/Users/25162930/Downloads/Aula03-BipOHeroi_2.0/BipRPG/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: d19f4f8a13b6edb48b986a47ec96402e - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapShadowMaskIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+
+Compiling Ray Tracing Shader "LightmapShadowMaskIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: d19f4f8a13b6edb48b986a47ec96402e' -> (Import Result ID: '27e5a2bd5e0eb30f82c66f61283ea684') in 0.085 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=25baf9f0aaf382166625075c5e2a2337 DependenciesID=dd58efb59214e8fcd6a91ead5fd5b4fb StaticDependenciesID=9fd4e9b2e1ad89e7cbffc601eff4d03f 
+Importing 'GUID: 737a1597422c12547a8714d76a9406ec - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferDebug.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferDebug.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 737a1597422c12547a8714d76a9406ec' -> (Import Result ID: '6ce3a10a477e19e40bc37cac58f69e2b') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ef1764ba6a9ec9ae7ebf20d97a3192dd DependenciesID=6c7a0e1bd79124162cdb7f9a9d3c0f72 StaticDependenciesID=b513b01e29d0aa4d28825e4d4fb57fb4 
+Importing 'GUID: f32463968f29423cad25aee15a14b9f1 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/PunctualLightSampling.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PunctualLightSampling.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f32463968f29423cad25aee15a14b9f1' -> (Import Result ID: 'b3eac5363ae3002c20f068a5a20a46c7') in 0.018 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5c35fec614ddce369179a5eceb4d1877 DependenciesID=f39f588334797a25bb84e63e143ee32b StaticDependenciesID=b63d74c4e924df89cb98a36e44fc1845 
+Importing 'GUID: 1451d029813b192429211be28181beab - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapNormalIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapNormalIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1451d029813b192429211be28181beab' -> (Import Result ID: 'f53adf17d2251545d9ba5031ad15ed1f') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=49a09e58fe90a6df8e4adb36ee9949e8 DependenciesID=a92984f7378b3810346732fa6d2ed080 StaticDependenciesID=5afd8eadeec03e368f74c3a5603c453d 
+Importing 'GUID: 94a070d33e408384bafc1dea4a565df9 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRenderingLayerMask.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a070d33e408384bafc1dea4a565df9' -> (Import Result ID: 'a843eb0cc259289c07d37ec17112f6ed') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c503f85d7228a0a9a5b51139f55d30fc DependenciesID=5bafd125784bd5fc13e12df391fb94ef StaticDependenciesID=25a592d065c9c4788553066128367c57 
+Importing 'GUID: 94a39d12848d8d64ca962a72b74e7c50 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/Estimation.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "Estimation.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a39d12848d8d64ca962a72b74e7c50' -> (Import Result ID: '60d0c1a185df40942552a7c15e143163') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=de7551c151cd43087f751186dccb8113 DependenciesID=95a389989b542b02bf28c360a4db6c3f StaticDependenciesID=ffb0a11028fb7b99287455d15347e1d8 
+Importing 'GUID: f5ba4d424d4566249b3d94cf81a3e916 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectDirectionalAndEnvironmentIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectDirectionalAndEnvironmentIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f5ba4d424d4566249b3d94cf81a3e916' -> (Import Result ID: '7cc62e6419daa964b1710a19f63966a7') in 0.018 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d5e967b0036275d6bade20f31f4339df DependenciesID=7a9e2c89728cf3e81e4ca46f68c7331f StaticDependenciesID=d4bdfd2147f181839dcd88d16b4cc45b 
+Importing 'GUID: 7624adbeb148b5c48ab5ab660cc2602a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapIndirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapIndirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 7624adbeb148b5c48ab5ab660cc2602a' -> (Import Result ID: 'd44103a315b233759731cda3f86ed00d') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=073d7249bfb391a8e6d6a96ddff64616 DependenciesID=dfade9020284d198b620177710b63a22 StaticDependenciesID=637eaa30376abb268136eb146f59c034 
+Importing 'GUID: 5951703b3d165764c95c653e98350884 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectBRDFIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectBRDFIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5951703b3d165764c95c653e98350884' -> (Import Result ID: 'e8b9e1978705a652c00033b0cd109db1') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=00832ed8ee139ec74faa2ff5265d9301 DependenciesID=39750692b1e34783d65bc9693d53e13c StaticDependenciesID=059ad849da4bff5dcc29e3cff7813344 
+Importing 'GUID: 99ac6221b6ecd7b479be13e8b9866300 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/PathTracing/Shaders/TerrainRayMarchingTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TerrainRayMarchingTest.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 99ac6221b6ecd7b479be13e8b9866300' -> (Import Result ID: '30cd8ff6538c5e760e849581f3b35c2c') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=fdc9e2466d65c5d8df0f46a186ffe5fd DependenciesID=34677d75e66c538e2cfe3586cbb100c3 StaticDependenciesID=9bd449fe018a48415143d373811214ef 
+Importing 'GUID: e9f4de6d1e07fb94f9a60d35b618f724 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: e9f4de6d1e07fb94f9a60d35b618f724' -> (Import Result ID: '17a7f4a8803131ef7b31e549baf5ff8e') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=833f82f0562e368db9f6a07d109799fe DependenciesID=f3a22e774e06d37d0ccc299510f04ca1 StaticDependenciesID=3c625e26646b7228663e0de2b2c1d69b 
+Importing 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "DynamicGISkyOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d' -> (Import Result ID: '01a4b841ed522722700fb42a9f5ebb95') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8e81a5e529c1fbd01dd5d8237ad2b9c3 DependenciesID=f65c6ddb7c7c5c7564b84c7e85bb14a3 StaticDependenciesID=72ee5fda06862b709c15f6cbb7db6f05 
+Importing 'GUID: 5bbebdef5916845478fcef13fa10d89f - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectStochasticLightIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectStochasticLightIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5bbebdef5916845478fcef13fa10d89f' -> (Import Result ID: '0485f734254d1709c80b838dba0d7951') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d2cdf85a4a8b503e322230e537f51502 DependenciesID=a5fd48986f5020a6547a9d4a2f481ed5 StaticDependenciesID=471ca71b6b19c4611a46691a7356c8a6 
+Importing 'GUID: 1c410815c01ce1d4d82c645c0cd45747 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapAOIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapAOIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1c410815c01ce1d4d82c645c0cd45747' -> (Import Result ID: 'a26bafaeab4114dda30cf4c7854b4ad3') in 0.018 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=53557c1680dc5422572fc6074777c692 DependenciesID=e758988556714472906ead30e2582c08 StaticDependenciesID=219d1b7269d01f2442d424f53e04d073 
+Importing 'GUID: 2c32233d92a2d0745930664c087c5c9a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationValidity.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationValidity.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 2c32233d92a2d0745930664c087c5c9a' -> (Import Result ID: 'b4cec9425a5c459f64c4ffb386071db0') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=18ea7f4f5f645085c7f3767a3f95f59f DependenciesID=bfdc2c1d75e5302f8bcc69b1e2aea234 StaticDependenciesID=89ce6b5e76d568c473e42bb2e82d857d 
+Importing 'GUID: ace95ac84e213794891b4bd7c9b3c158 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapValidityIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapValidityIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ace95ac84e213794891b4bd7c9b3c158' -> (Import Result ID: 'b99f17dd589ab69de1d58af0cff9c561') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=78ca4fffec9a1ec736c59536ff20a046 DependenciesID=b11e88126973b57723bcb97bcf74e749 StaticDependenciesID=af3a8789fbe725883be9c99ebb7cf5e2 
+Importing 'GUID: 5ecdabd800f05984696f22ba95284516 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationIndirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationIndirect.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5ecdabd800f05984696f22ba95284516' -> (Import Result ID: '1d394e7e3cd0ee2dff0eac0eb16dda46') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=da166b5e93b4ea8a5d80a44c18575376 DependenciesID=36555c0191dbb2848c75fe6c2557f34d StaticDependenciesID=1ad901001e2e557153e1de5753d25220 
+Importing 'GUID: 6e0b547bab30a804c8123974120d583f - Path: Packages/com.unity.render-pipelines.core/Tests/Runtime/PathTracing/PathIteratorTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PathIteratorTest.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6e0b547bab30a804c8123974120d583f' -> (Import Result ID: 'f3bbcdedaca96ea077a3922f14cf6123') in 0.022 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f9fba60f59767c14c847a3de29f4a08f DependenciesID=7287622dc489e098687642c2836fea9c StaticDependenciesID=e24ea404bb4dabe55ffbcaa7b840b299 
+Importing 'GUID: de3013e16d99f2746ab1735ec06a660b - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: de3013e16d99f2746ab1735ec06a660b' -> (Import Result ID: 'ff00d557ac642e36c1be68355f357920') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2e48bb89de98ff66e076d87063f24ad0 DependenciesID=ee7911484675a911277aaa4e933537f2 StaticDependenciesID=d23a0c4a2896e547ad436f2fd232bb27 
+Importing 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectDirectionalAndEnvironment.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirectDirectionalAndEnvironment.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd' -> (Import Result ID: 'ecf5b84b56358eb085550b89ff342939') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c09edd9d70608c019bb9abee21d56c59 DependenciesID=8c5e4aa2e4a7f9bfebeb8c9f919f4480 StaticDependenciesID=b8525778ccd6bf87644fae631483c773 
+Importing 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectStochasticLight.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirectStochasticLight.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c' -> (Import Result ID: 'b958649208bfba6c9fa0a1f10896f3a5') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=945b15d43f95a771932ff0e4e0cdf936 DependenciesID=5fe4ce6a48a2b64f14e724ee97ad9349 StaticDependenciesID=bb23e9aed0fe8778db1283cad6c57003 
+Importing 'GUID: ff2cbab5da58bf04d82c5f34037ed123 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceVirtualOffset.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ff2cbab5da58bf04d82c5f34037ed123' -> (Import Result ID: 'f499836925c93417d851bd960c64e3f1') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ca99c3b58c8f542fe3f9216fe38228f0 DependenciesID=dfef1f7109ae0348bbc34535c20eb39a StaticDependenciesID=577fb2ca56f9c9cef1dba593cc7f61b6 
+Refreshing native plugins compatible for Editor in 4.68 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=2a10b4f5d4cf842459012522bf195084): Total: 13.161 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=22 (actual=22, local cache=0, cache server=0)
+		Asset DB Process Time: managed=3 ms, native=3292 ms
+		Asset DB Callback time: managed=815 ms, native=734 ms
+		Scripting: domain reloads=1, domain reload time=1709 ms, compile time=6491 ms, other=113 ms
+		Project Asset Count: scripts=1996, non-scripts=5318
+		Asset File Changes: new=1, changed=6, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 18.331ms
+	ApplyChangesToAssetFolders: 1.406ms
+	Scan: 144.088ms
+	Collect global state as custom dependencies: 19.220ms
+	OnSourceAssetsModified: 0.699ms
+	CategorizeScriptCompilationAssets: 53.054ms
+	ProcessAssetsWithTransientArtifactChanges: 109.139ms
+	CategorizeAssets: 94.951ms
+	CompileScripts: 6490.928ms
+	ImportOutOfDateAssets: 2599.200ms (2154.695ms without children)
+		ImportManagerImport: 425.797ms (2.643ms without children)
+			UpdateCategorizedAssets: 1.853ms
+		UnloadImportedAssets: 2.697ms
+		ReloadImportedAssets: 0.751ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.481ms
+		ImportSchedulerStart: 14.476ms
+	PostProcessAllAssets: 1524.806ms
+		ComputeShaderImportPostprocess 403.598ms
+		RaytracingShaderImportPostprocess 303.462ms
+		XRBuildSystem.XRAssetImported 1.245ms
+		VCAutoAddAssetPostprocess 0.947ms
+		PostProcessCallbackCreateDeferredMaterials 0.133ms
+		ShaderAssetModifiedCallback 0.083ms
+		SpeedTreeImporter.PostprocessAllAssets 0.079ms
+		VersionControlSettings.HiddenFilePostprocess 0.068ms
+		MonoPostProcessAllAssets: 813.447ms
+			SyncVS.PostprocessSyncProject 233.824ms
+			AssetPostprocessor.OnPostprocessAllAssets 211.160ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 44.597ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 23.463ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 15.519ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 8.060ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 2.550ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.415ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 2.387ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 2.039ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.678ms
+			AssetChangedListener.OnPostprocessAllAssets 1.457ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.354ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.339ms
+			AssetChangeDetector.OnPostprocessAllAssets 1.191ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 1.085ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.854ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.769ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.713ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.626ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.614ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 0.541ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.531ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.456ms
+			PostProcessor.OnPostprocessAllAssets 0.449ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.413ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.378ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.362ms
+			AssetEvents.OnPostprocessAllAssets 0.321ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.319ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.290ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.289ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.257ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.233ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.221ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.186ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.186ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.147ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.140ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 0.118ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.089ms
+	PostAssetChangesProfiler: 8.393ms
+	UnloadStreamsBegin: 1.771ms
+	PersistCurrentRevisions: 0.756ms
+	GenerateScriptTypeHashes: 2.035ms
+	GenerateScriptTypeSerializationHashes: 4.017ms
+	Untracked: 2061.424ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 3.966ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-BipRPG
+Unloading 128 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 8927 unused Assets / (9.1 MB). Loaded Objects now: 9856.
+Memory consumption went from 0.55 GB to 0.54 GB.
+Total: 19.788000 ms (FindLiveObjects: 0.813000 ms CreateObjectMapping: 0.422600 ms MarkObjects: 15.459100 ms  DeleteObjects: 2.823400 ms)
+
+Loaded scene 'Library/Unused/bee5a1ea283e4ec45b94ad54c7a3e6f8'
+	Deserialize:            5.260 ms
+	Integration:            9.400 ms
+	Integration of assets:  1.048 ms
+	Thread Wait Time:       0.039 ms
+	Total Operation Time:   15.747 ms
+AcceleratorClientConnectionCallback - disconnected - :0
+Worker ready: AssetImportWorkerHW0 0
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: 'c1ef25aff2240cf3b794f8fdaf058a83') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=0a89a5c5f492143e0fa186859e17ba6f DependenciesID=19ed53ed9daa6873fcf3d03e89869687 StaticDependenciesID=8229b218b947b69da835537233199c2e 
+Importing 'GUID: 00000000000000004100000000000000 - Path: ProjectSettings/NavMeshAreas.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000004100000000000000' -> (Import Result ID: '8f16165df44727903a62973f6bf8b342') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=431705ea786ba1fb0433b092fce391ed DependenciesID=4b65723d12e0bf6dd6cb34dcb52c1247 StaticDependenciesID=c30d612f69fd052804e5042c77bc9142 
+Refreshing native plugins compatible for Editor in 4.79 ms, found 5 plugins.
+Asset Pipeline Refresh (id=3407fba3ba8494841870b3b6436e6080): Total: 0.112 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: ab15cb5203832214a9085355c84bfbdc - Path: Assets/_Project/Prefabs/Characters/Imperador_Rubro.prefab' with importer (PrefabImporter)
+Imported 'GUID: ab15cb5203832214a9085355c84bfbdc' -> (Import Result ID: 'a95825913b2be9b2f0d7409df1e8a936') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=739d1cfa901bf2df2e2494cc619b4930 DependenciesID=a1b2518bab1e14c5d4c9dd4412de73c1 StaticDependenciesID=ac0e6c2da271c11ad87967696b2e2ae6 
+Refreshing native plugins compatible for Editor in 3.46 ms, found 5 plugins.
+Asset Pipeline Refresh (id=5d87d15af23663d44861bb77789a1633): Total: 0.052 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/_Project/Scenes/Main.unity'
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/Main.unity'
+	Deserialize:            32.487 ms
+	Integration:            80.659 ms
+	Integration of assets:  0.677 ms
+	Thread Wait Time:       0.016 ms
+	Total Operation Time:   113.838 ms
+Unloading 35 unused Assets / (145.8 KB). Loaded Objects now: 12129.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 16.275600 ms (FindLiveObjects: 0.752900 ms CreateObjectMapping: 0.294600 ms MarkObjects: 14.859000 ms  DeleteObjects: 0.061300 ms)
+
+Importing 'GUID: d6799f335283a5f418485d13b9d62e15 - Path: Assets/_Project/Data/Main_NavMesh_Imperador.asset' with importer (NativeFormatImporter)
+Imported 'GUID: d6799f335283a5f418485d13b9d62e15' -> (Import Result ID: 'f9f08233b5b32e5f84dbf583fec8544f') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=bea9063db9422ff1e9993599154e1332 DependenciesID=f29c31ff4f16cae45bd91809964204ef StaticDependenciesID=1bbf8b798271865725b23fa4bcb3ece2 
+Refreshing native plugins compatible for Editor in 4.19 ms, found 5 plugins.
+Asset Pipeline Refresh (id=754d7ef8b02adbc4dbcc3f8c5a9a373e): Total: 0.082 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Imperador: tipo=-1372625422, posição navegável=(0.00, 0.21, 89.00), raio=2,43, altura=9,00.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Revision22Setup:EnsureBossNavigation (UnityEngine.GameObject,BossController) (at Assets/_Project/Editor/Revision22Setup.cs:172)
+Revision22Setup:BatchBoss () (at Assets/_Project/Editor/Revision22Setup.cs:182)
+
+(Filename: Assets/_Project/Editor/Revision22Setup.cs Line: 172)
+
+Importing 'GUID: 776be786c247bb44c80da8cdf78d6aab - Path: Assets/_Project/Scenes/Main.unity' with importer (DefaultImporter)
+Imported 'GUID: 776be786c247bb44c80da8cdf78d6aab' -> (Import Result ID: '24d1ddc5462242a4a73ff38008fcfe8c') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=df7f2957d339f319f6958cdb2822f342 DependenciesID=6f60d529e4b0a7a3b8e91c647860d7c3 StaticDependenciesID=cdc466ce57270d22af97ca2c038893fa 
+Refreshing native plugins compatible for Editor in 3.93 ms, found 5 plugins.
+Asset Pipeline Refresh (id=70630388c702acc4c932f293f4f00076): Total: 0.053 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-25162930-1.19.0-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-25162930-1.19.0 channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
