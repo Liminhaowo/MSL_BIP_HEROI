@@ -6,6 +6,7 @@
 [Uu]serSettings/
 [Mm]emoryCaptures/
 [Rr]ecordings/
+[Bb]in/
 
 # Generated build output
 [Bb]uild/
@@ -34,3 +35,5 @@
 # Operating system noise
 .DS_Store
 Thumbs.db
+*.tmp
+*.temp
