@@ -8,6 +8,13 @@ public static class Aula1Setup
     [MenuItem("BipRPG/Aula 1/Montar Greybox")]
     public static void MontarGreybox()
     {
+        if (GameObject.Find("Zona1_Vila") != null || GameObject.Find("Zona2_Patio") != null ||
+            GameObject.Find("Zona3_Forja") != null)
+        {
+            Debug.LogWarning("O greybox já existe na cena. Use os menus de ajuste para preservar a montagem.");
+            return;
+        }
+
         GameObject vila = CriarGrupo("Zona1_Vila");
         CriarCubo(vila, "Chao_Vila", new Vector3(0f, -0.5f, 0f), new Vector3(40f, 1f, 40f));
         GameObject praca = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -22,8 +29,10 @@ public static class Aula1Setup
 
         GameObject patio = CriarGrupo("Zona2_Patio");
         CriarCubo(patio, "Chao_Patio", new Vector3(0f, -0.5f, 50f), new Vector3(50f, 1f, 30f));
-        CriarCubo(patio, "Muro_Norte", new Vector3(0f, 1.5f, 64.5f), new Vector3(50f, 3f, 1f));
-        CriarCubo(patio, "Muro_Sul", new Vector3(0f, 1.5f, 35.5f), new Vector3(50f, 3f, 1f));
+        CriarCubo(patio, "Muro_Norte", new Vector3(-14f, 1.5f, 64.5f), new Vector3(22f, 3f, 1f));
+        CriarCubo(patio, "Muro_Norte_Direita", new Vector3(14f, 1.5f, 64.5f), new Vector3(22f, 3f, 1f));
+        CriarCubo(patio, "Muro_Sul", new Vector3(-14f, 1.5f, 35.5f), new Vector3(22f, 3f, 1f));
+        CriarCubo(patio, "Muro_Sul_Direita", new Vector3(14f, 1.5f, 35.5f), new Vector3(22f, 3f, 1f));
         CriarCubo(patio, "Muro_Oeste", new Vector3(-24.5f, 1.5f, 50f), new Vector3(1f, 3f, 30f));
         CriarCubo(patio, "Muro_Leste", new Vector3(24.5f, 1.5f, 50f), new Vector3(1f, 3f, 30f));
 
@@ -37,14 +46,15 @@ public static class Aula1Setup
         for (int i = 0; i < caixas.Length; i++)
             CriarCubo(patio, $"Caixa_{i + 1:00}", new Vector3(caixas[i].x, 0.75f, caixas[i].y), new Vector3(1.5f, 1.5f, 1.5f));
 
-        CriarCubo(corredor, "Portao", new Vector3(0f, 3f, 65f), new Vector3(6f, 6f, 1f));
+        CriarCubo(corredor, "Portao", new Vector3(0f, 3.5f, 65f), new Vector3(6f, 1f, 1f));
+        CriarCubo(corredor, "Ponte_Forja", new Vector3(0f, -0.5f, 66f), new Vector3(6f, 1f, 4f));
 
         GameObject forja = CriarGrupo("Zona3_Forja");
         GameObject arena = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         arena.name = "Arena_Forja";
         arena.transform.SetParent(forja.transform);
         arena.transform.position = new Vector3(0f, -0.5f, 82f);
-        arena.transform.localScale = new Vector3(15f, 0.5f, 15f);
+        arena.transform.localScale = new Vector3(30f, 0.5f, 30f);
         Undo.RegisterCreatedObjectUndo(arena, "Criar Arena");
 
         Vector3[] pilares =
@@ -129,6 +139,21 @@ public static class Aula1Setup
             AssetDatabase.CreateFolder("Assets/_Project/Art", "Characters");
         }
 
+        Animator animator = bip.GetComponentInChildren<Animator>();
+        if (animator == null)
+            animator = Undo.AddComponent<Animator>(bip);
+        Undo.RecordObject(animator, "Ligar Animator do Bip");
+        PlayerMovement movement = bip.GetComponent<PlayerMovement>();
+        if (movement != null)
+        {
+            Undo.RecordObject(movement, "Ligar animação ao movimento");
+            movement.animator = animator;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(movement);
+        }
+        EditorSceneManager.MarkSceneDirty(bip.scene);
+        if (animator.runtimeAnimatorController != null)
+            return;
+
         string controllerPath = folder + "/Bip.controller";
         AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
         if (controller == null)
@@ -137,13 +162,12 @@ public static class Aula1Setup
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
         }
 
-        RuntimeAnimatorController assigned = bip.GetComponent<Animator>()?.runtimeAnimatorController;
-        if (assigned == null)
-            bip.AddComponent<Animator>();
-        Animator animator = bip.GetComponent<Animator>();
         animator.runtimeAnimatorController = controller;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
 
         AnimatorStateMachine root = controller.layers[0].stateMachine;
+        if (root.states.Length > 0)
+            return;
 
         AnimationClip idleClip = ProcurarClip(bip, "idle");
         AnimationClip walkClip = ProcurarClip(bip, "walk");
@@ -172,10 +196,6 @@ public static class Aula1Setup
                 break;
             }
         }
-
-        PlayerMovement movement = bip.GetComponent<PlayerMovement>();
-        if (movement != null)
-            movement.animator = animator;
 
         EditorUtility.SetDirty(controller);
         EditorUtility.SetDirty(bip);

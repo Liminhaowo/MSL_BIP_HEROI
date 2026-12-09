@@ -24,9 +24,14 @@ public static class Aula2Setup
         if (health == null)
             health = Undo.AddComponent<Health>(player);
 
+        CriarBarra(health, "HealthBar", new Color(0.1f, 0.85f, 1f, 1f), false);
+    }
+
+    internal static HealthBar CriarBarra(Health health, string objectName, Color color, bool right)
+    {
         Canvas canvas = GetOrCreateCanvas("HUD");
-        Transform existing = canvas.transform.Find("HealthBar");
-        GameObject barObject = existing != null ? existing.gameObject : new GameObject("HealthBar", typeof(RectTransform), typeof(Slider));
+        Transform existing = canvas.transform.Find(objectName);
+        GameObject barObject = existing != null ? existing.gameObject : new GameObject(objectName, typeof(RectTransform), typeof(Slider));
         if (existing == null)
             Undo.RegisterCreatedObjectUndo(barObject, "Criar barra de vida");
         if (barObject.GetComponent<Slider>() == null)
@@ -34,10 +39,10 @@ public static class Aula2Setup
 
         barObject.transform.SetParent(canvas.transform, false);
         RectTransform barRect = (RectTransform)barObject.transform;
-        barRect.anchorMin = new Vector2(0f, 1f);
-        barRect.anchorMax = new Vector2(0f, 1f);
-        barRect.pivot = new Vector2(0f, 1f);
-        barRect.anchoredPosition = new Vector2(32f, -32f);
+        barRect.anchorMin = new Vector2(right ? 1f : 0f, 1f);
+        barRect.anchorMax = barRect.anchorMin;
+        barRect.pivot = barRect.anchorMin;
+        barRect.anchoredPosition = new Vector2(right ? -32f : 32f, -32f);
         barRect.sizeDelta = new Vector2(320f, 28f);
 
         Slider slider = barObject.GetComponent<Slider>();
@@ -61,7 +66,7 @@ public static class Aula2Setup
         fillRect.anchorMax = Vector2.one;
         fillRect.offsetMin = Vector2.zero;
         fillRect.offsetMax = Vector2.zero;
-        GetOrAddImage(fillObject).color = new Color(0.1f, 0.85f, 1f, 1f);
+        GetOrAddImage(fillObject).color = color;
 
         slider.fillRect = fillRect;
         slider.handleRect = null;
@@ -71,6 +76,7 @@ public static class Aula2Setup
         slider.value = 1f;
         slider.direction = Slider.Direction.LeftToRight;
         slider.transition = Selectable.Transition.None;
+        slider.interactable = false;
 
         HealthBar healthBar = barObject.GetComponent<HealthBar>();
         if (healthBar == null)
@@ -78,8 +84,8 @@ public static class Aula2Setup
         healthBar.health = health;
         healthBar.slider = slider;
 
-        EditorSceneManager.MarkSceneDirty(player.scene);
-        Debug.Log("Barra de vida da Aula 2 criada.");
+        EditorSceneManager.MarkSceneDirty(health.gameObject.scene);
+        return healthBar;
     }
 
     [MenuItem("BipRPG/Aula 2/Criar Falas do Lumen")]
@@ -87,11 +93,10 @@ public static class Aula2Setup
     {
         EnsureFolder(DataFolder);
         DialogueData dialogue = AssetDatabase.LoadAssetAtPath<DialogueData>(DialogueAssetPath);
-        if (dialogue == null)
-        {
-            dialogue = ScriptableObject.CreateInstance<DialogueData>();
-            AssetDatabase.CreateAsset(dialogue, DialogueAssetPath);
-        }
+        if (dialogue != null)
+            return;
+        dialogue = ScriptableObject.CreateInstance<DialogueData>();
+        AssetDatabase.CreateAsset(dialogue, DialogueAssetPath);
 
         dialogue.speakerName = "Arcano Lumen";
         dialogue.unlocksLightPulse = true;
@@ -212,7 +217,7 @@ public static class Aula2Setup
         if (animator == null)
             animator = Undo.AddComponent<Animator>(player);
 
-        PlayerCombat combat = animator.GetComponent<PlayerCombat>();
+        PlayerCombat combat = player.GetComponentInChildren<PlayerCombat>(true);
         if (combat == null)
             combat = Undo.AddComponent<PlayerCombat>(animator.gameObject);
         combat.animator = animator;
@@ -220,6 +225,8 @@ public static class Aula2Setup
         combat.firePoint = firePoint;
         combat.lightPulsePrefab = pulsePrefab;
         combat.enemyLayers = 1 << enemyLayer;
+        if (combat.GetComponent<LightBeam>() == null)
+            Undo.AddComponent<LightBeam>(combat.gameObject);
 
         ConfigureAttackAnimation(animator);
         EditorSceneManager.MarkSceneDirty(player.scene);
@@ -267,11 +274,22 @@ public static class Aula2Setup
         return player;
     }
 
-    private static Canvas GetOrCreateCanvas(string canvasName)
+    internal static Canvas GetOrCreateCanvas(string canvasName)
     {
-        Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+        Canvas canvas = null;
+        foreach (Canvas candidate in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
+        {
+            if (candidate.name == canvasName && candidate.renderMode != RenderMode.WorldSpace)
+            {
+                canvas = candidate;
+                break;
+            }
+        }
         if (canvas != null)
+        {
+            // O Canvas de tela controla seu próprio RectTransform em execução.
             return canvas;
+        }
 
         GameObject canvasObject = new GameObject(canvasName, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         Undo.RegisterCreatedObjectUndo(canvasObject, "Criar Canvas");
@@ -296,7 +314,7 @@ public static class Aula2Setup
         return child;
     }
 
-    private static TextMeshProUGUI CreateText(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, float fontSize)
+    internal static TextMeshProUGUI CreateText(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, float fontSize)
     {
         GameObject textObject = FindOrCreateChild(parent, name, typeof(RectTransform), typeof(TextMeshProUGUI));
         RectTransform rect = (RectTransform)textObject.transform;
@@ -307,6 +325,8 @@ public static class Aula2Setup
         TextMeshProUGUI text = textObject.GetComponent<TextMeshProUGUI>();
         if (text == null)
             text = Undo.AddComponent<TextMeshProUGUI>(textObject);
+        if (text.font == null && TMP_Settings.instance != null)
+            text.font = TMP_Settings.defaultFontAsset;
         text.fontSize = fontSize;
         text.alignment = TextAlignmentOptions.Left;
         text.text = string.Empty;
@@ -323,7 +343,7 @@ public static class Aula2Setup
 
     private static void WarnIfTmpFontMissing()
     {
-        if (TMP_Settings.defaultFontAsset == null)
+        if (TMP_Settings.instance == null || TMP_Settings.defaultFontAsset == null)
             Debug.LogWarning("Importe TMP Essential Resources em Window > TextMeshPro > Import TMP Essential Resources para exibir os textos.");
     }
 
@@ -374,7 +394,8 @@ public static class Aula2Setup
         Rigidbody body = pulse.AddComponent<Rigidbody>();
         body.useGravity = false;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-        pulse.AddComponent<LightPulse>();
+        LightPulse projectile = pulse.AddComponent<LightPulse>();
+        projectile.enemyLayers = 1 << LayerMask.NameToLayer("Enemy");
 
         GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(pulse, PulsePrefabPath);
         Object.DestroyImmediate(pulse);

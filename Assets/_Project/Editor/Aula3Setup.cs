@@ -1,15 +1,18 @@
 using System;
 using System.Reflection;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
+using Object = UnityEngine.Object;
 
 public static class Aula3Setup
 {
     private const string PrefabsFolder = "Assets/_Project/Prefabs";
     private const string MaterialsFolder = "Assets/_Project/Materials";
     private const string SentinelPrefabPath = PrefabsFolder + "/SentinelaRubra.prefab";
+    private const string CharacterSentinelPrefabPath = PrefabsFolder + "/Characters/SentinelaRubra.prefab";
     private const string SentinelMaterialPath = MaterialsFolder + "/SentinelaRubra.mat";
     private const string PatrolGroupName = "Sentinelas_Rubras";
     private const string WaypointGroupName = "Waypoints_Patrulha";
@@ -23,6 +26,64 @@ public static class Aula3Setup
         new Vector3(-12f, 0f, 57f),
         new Vector3(12f, 0f, 57f)
     };
+
+    [MenuItem("BipRPG/Aula 3/Abrir passagens do greybox")]
+    public static void AbrirPassagens()
+    {
+        GameObject patio = GameObject.Find("Zona2_Patio");
+        GameObject corredor = GameObject.Find("Corredor");
+        GameObject forja = GameObject.Find("Zona3_Forja");
+        if (patio == null || corredor == null || forja == null ||
+            patio.transform.Find("Muro_Sul") == null || patio.transform.Find("Muro_Norte") == null ||
+            corredor.transform.Find("Portao") == null || forja.transform.Find("Arena_Forja") == null)
+        {
+            Debug.LogError("Greybox incompleto: confira Pátio, Corredor, Forja, muros, portão e arena antes de abrir as passagens.");
+            return;
+        }
+
+        AjustarBloco(patio.transform, "Muro_Sul", new Vector3(-14f, 1.5f, 35.5f), new Vector3(22f, 3f, 1f));
+        AjustarBloco(patio.transform, "Muro_Sul_Direita", new Vector3(14f, 1.5f, 35.5f), new Vector3(22f, 3f, 1f));
+        AjustarBloco(patio.transform, "Muro_Norte", new Vector3(-14f, 1.5f, 64.5f), new Vector3(22f, 3f, 1f));
+        AjustarBloco(patio.transform, "Muro_Norte_Direita", new Vector3(14f, 1.5f, 64.5f), new Vector3(22f, 3f, 1f));
+        AjustarBloco(corredor.transform, "Portao", new Vector3(0f, 3.5f, 65f), new Vector3(6f, 1f, 1f));
+        AjustarBloco(corredor.transform, "Ponte_Forja", new Vector3(0f, -0.5f, 66f), new Vector3(6f, 1f, 4f));
+        AjustarBloco(forja.transform, "Arena_Forja", new Vector3(0f, -0.5f, 82f), new Vector3(30f, 0.5f, 30f));
+        EditorSceneManager.MarkSceneDirty(patio.scene);
+        Debug.Log("Passagens abertas. Refaça o Bake da NavMesh depois de alterar a geometria.");
+    }
+
+    private static void AjustarBloco(Transform parent, string name, Vector3 position, Vector3 scale)
+    {
+        Transform item = parent.Find(name);
+        if (item == null)
+        {
+            GameObject created = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            created.name = name;
+            Undo.RegisterCreatedObjectUndo(created, "Criar " + name);
+            Undo.SetTransformParent(created.transform, parent, "Agrupar " + name);
+            item = created.transform;
+        }
+        Undo.RecordObject(item, "Ajustar " + name);
+        item.position = position;
+        item.localScale = scale;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(item);
+    }
+
+    [MenuItem("BipRPG/Aula 3/Adicionar Main ao Build Settings")]
+    public static void AdicionarMainAoBuild()
+    {
+        const string path = "Assets/_Project/Scenes/Main.unity";
+        if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) == null)
+        {
+            Debug.LogError("Salve primeiro a cena como " + path + ".");
+            return;
+        }
+        List<EditorBuildSettingsScene> scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        scenes.RemoveAll(scene => scene.path == path);
+        scenes.Insert(0, new EditorBuildSettingsScene(path, true));
+        EditorBuildSettings.scenes = scenes.ToArray();
+        Debug.Log("Main adicionada como primeira cena do Build Settings.");
+    }
 
     [MenuItem("BipRPG/Aula 3/Preparar NavMesh do Pátio")]
     public static void PrepararNavMeshDoPatio()
@@ -66,19 +127,18 @@ public static class Aula3Setup
             obstacle.carving = true;
             obstacle.carveOnlyStationary = true;
             if (box != null)
+            {
                 obstacle.size = box.size;
+                obstacle.center = box.center;
+            }
+            PrefabUtility.RecordPrefabInstancePropertyModifications(obstacle);
             obstacleCount++;
         }
 
-        MethodInfo buildMethod = surfaceType.GetMethod("BuildNavMesh", BindingFlags.Instance | BindingFlags.Public);
-        if (buildMethod == null)
-        {
-            Debug.LogError("O NavMeshSurface não oferece o método público BuildNavMesh.");
-            return;
-        }
-        buildMethod.Invoke(surface, null);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(surface);
         EditorSceneManager.MarkSceneDirty(patio.scene);
-        Debug.Log($"NavMesh do Pátio gerada; {obstacleCount} caixas configuradas para carving.");
+        Selection.activeGameObject = patio;
+        Debug.Log($"Pátio preparado com {obstacleCount} caixas. Salve a cena e clique em Bake no componente NavMeshSurface do Pátio.");
     }
 
     [MenuItem("BipRPG/Aula 3/Criar Waypoints")]
@@ -100,6 +160,7 @@ public static class Aula3Setup
         for (int i = 0; i < positions.Length; i++)
         {
             Transform waypoint = FindOrCreateChild(group, $"Waypoint_{i + 1:00}");
+            Undo.RecordObject(waypoint, "Posicionar waypoint");
             waypoint.position = positions[i];
             EditorUtility.SetDirty(waypoint);
         }
@@ -133,17 +194,20 @@ public static class Aula3Setup
         for (int i = 0; i < waypoints.Length; i++)
             waypoints[i] = waypointsGroup.GetChild(i);
 
-        GameObject prefab = CreateSentinelPrefab();
-        if (prefab == null)
-            return;
-
-        Transform patrolGroup = FindOrCreateChild(patio.transform, PatrolGroupName);
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player == null)
         {
             Debug.LogError("Não encontrei um objeto com a tag Player. Configure o Bip primeiro.");
             return;
         }
+
+        GameObject prefab = CreateSentinelPrefab();
+        if (prefab == null)
+            return;
+        Transform patrolGroup = FindOrCreateChild(patio.transform, PatrolGroupName);
+        SentinelAlertGroup alertGroup = patrolGroup.GetComponent<SentinelAlertGroup>();
+        if (alertGroup == null)
+            alertGroup = Undo.AddComponent<SentinelAlertGroup>(patrolGroup.gameObject);
 
         for (int i = 0; i < SentinelPositions.Length; i++)
         {
@@ -163,25 +227,35 @@ public static class Aula3Setup
                     return;
                 }
                 Undo.RegisterCreatedObjectUndo(sentinel, "Criar " + sentinelName);
-                sentinel.transform.SetParent(patrolGroup, true);
+                Undo.SetTransformParent(sentinel.transform, patrolGroup, "Agrupar " + sentinelName);
                 sentinel.name = sentinelName;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(sentinel);
             }
 
+            Undo.RecordObject(sentinel.transform, "Posicionar Sentinela");
             sentinel.transform.position = SentinelPositions[i];
             SetLayerRecursively(sentinel.transform, enemyLayer);
             SentinelAI ai = sentinel.GetComponent<SentinelAI>();
             if (ai == null)
                 ai = Undo.AddComponent<SentinelAI>(sentinel);
+            Undo.RecordObject(ai, "Configurar Sentinela");
             ai.player = player.transform;
+            ai.alertGroup = alertGroup;
             ai.patrolPoints = waypoints;
             ai.animator = sentinel.GetComponentInChildren<Animator>();
 
             NavMeshAgent agent = sentinel.GetComponent<NavMeshAgent>();
             if (agent != null)
             {
+                Undo.RecordObject(agent, "Configurar navegação");
                 agent.speed = ai.patrolSpeed;
                 agent.stoppingDistance = ai.stoppingDistance;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(agent);
             }
+            if (sentinel.GetComponent<Health>() != null && sentinel.GetComponent<DisableOnDeath>() == null)
+                Undo.AddComponent<DisableOnDeath>(sentinel);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(sentinel.transform);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(ai);
         }
 
         EditorSceneManager.MarkSceneDirty(patio.scene);
@@ -213,6 +287,11 @@ public static class Aula3Setup
 
     private static GameObject CreateSentinelPrefab()
     {
+        GameObject characterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterSentinelPrefabPath);
+        if (characterPrefab != null && characterPrefab.GetComponent<SentinelAI>() != null &&
+            characterPrefab.GetComponent<NavMeshAgent>() != null)
+            return characterPrefab;
+
         EnsureFolder(PrefabsFolder);
         EnsureFolder(MaterialsFolder);
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SentinelPrefabPath);
@@ -304,7 +383,9 @@ public static class Aula3Setup
 
     private static void SetLayerRecursively(Transform root, int layer)
     {
+        Undo.RecordObject(root.gameObject, "Configurar layer Enemy");
         root.gameObject.layer = layer;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(root.gameObject);
         foreach (Transform child in root)
             SetLayerRecursively(child, layer);
     }
@@ -324,10 +405,9 @@ public static class Aula3Setup
 
     private static Type FindNavMeshSurfaceType()
     {
-        foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+        foreach (Type surfaceType in TypeCache.GetTypesDerivedFrom<MonoBehaviour>())
         {
-            Type surfaceType = assembly.GetType("Unity.AI.Navigation.NavMeshSurface");
-            if (surfaceType != null)
+            if (surfaceType.FullName == "Unity.AI.Navigation.NavMeshSurface")
                 return surfaceType;
         }
         return null;

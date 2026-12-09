@@ -8,6 +8,7 @@ public class SentinelAI : MonoBehaviour
     public Transform player;
     public Transform[] patrolPoints;
     public Animator animator;
+    public SentinelAlertGroup alertGroup;
 
     [Header("Movimento")]
     public float patrolSpeed = 2f;
@@ -27,8 +28,20 @@ public class SentinelAI : MonoBehaviour
     public float suspicionDuration = 0.6f;
     public float returnAfterLostSeconds = 4f;
 
+    [Header("Alerta compartilhado")]
+    public float alertInterval = 0.5f;
+    public float approachOffset = 1.1f;
+
+    [Header("Estabilidade da navegação")]
+    public float destinationInterval = 0.25f;
+    public float destinationTolerance = 0.5f;
+    public float pathRetryInterval = 1f;
+    public float attackExitDistance = 2.4f;
+    public float attackSightGrace = 0.35f;
+
     public SentinelState CurrentState { get; private set; } = SentinelState.Patrulha;
     public NavMeshAgent Agent => agent;
+    public int DestinationRequests { get; private set; }
 
     private NavMeshAgent agent;
     private Health playerHealth;
@@ -37,9 +50,14 @@ public class SentinelAI : MonoBehaviour
     private float lastSeenAt = float.NegativeInfinity;
     private float nextAttackAt;
     private float nextDestinationUpdateAt;
+    private float nextPathRetryAt;
+    private float lastDirectSightAt = float.NegativeInfinity;
+    private Vector3 lastRequestedDestination;
+    private bool hasRequestedDestination;
     private Vector3 lastKnownPlayerPosition;
     private bool warnedNoPatrolPoints;
     private bool warnedOffNavMesh;
+    private float nextAlertAt;
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
@@ -47,8 +65,25 @@ public class SentinelAI : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        // Instâncias antigas já possuem este componente; invocações usam o prefab original.
+        if (GetComponent<Health>() != null && GetComponent<DisableOnDeath>() == null)
+            gameObject.AddComponent<DisableOnDeath>();
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+    }
+
+    private void OnEnable()
+    {
+        if (alertGroup == null)
+            alertGroup = GetComponentInParent<SentinelAlertGroup>();
+        if (alertGroup != null)
+            alertGroup.Register(this);
+    }
+
+    private void OnDisable()
+    {
+        if (alertGroup != null)
+            alertGroup.Unregister(this);
     }
 
     private void Start()
@@ -74,14 +109,14 @@ public class SentinelAI : MonoBehaviour
         {
             patrolIndex = FindNearestPatrolPoint();
             if (patrolPoints[patrolIndex] != null && agent.isOnNavMesh)
-                agent.SetDestination(patrolPoints[patrolIndex].position);
+                RequestDestination(patrolPoints[patrolIndex].position);
         }
-
-        ChangeState(SentinelState.Patrulha);
+        agent.updateRotation = true;
     }
 
     private void Update()
     {
+        if (Time.timeScale <= 0f) return;
         if (agent == null || !agent.enabled)
             return;
 
@@ -98,11 +133,17 @@ public class SentinelAI : MonoBehaviour
         if (player == null && CurrentState != SentinelState.Patrulha)
             ChangeState(SentinelState.Retornar);
 
-        bool seesPlayer = player != null && CanSeePlayer();
+        bool seesPlayer = player != null && (playerHealth == null || playerHealth.Current > 0) && CanSeePlayer();
         if (seesPlayer)
         {
             lastSeenAt = Time.time;
+            lastDirectSightAt = Time.time;
             lastKnownPlayerPosition = player.position;
+            if (alertGroup != null && Time.time >= nextAlertAt)
+            {
+                alertGroup.Alert(this, lastKnownPlayerPosition);
+                nextAlertAt = Time.time + Mathf.Max(0.1f, alertInterval);
+            }
         }
 
         switch (CurrentState)
@@ -131,6 +172,7 @@ public class SentinelAI : MonoBehaviour
     {
         agent.isStopped = false;
         agent.speed = patrolSpeed;
+        agent.stoppingDistance = stoppingDistance;
 
         if (seesPlayer)
         {
@@ -152,13 +194,15 @@ public class SentinelAI : MonoBehaviour
         if (waypoint == null)
             return;
 
-        if (!agent.pathPending && (!agent.hasPath || agent.remainingDistance <= agent.stoppingDistance))
+        if (!agent.pathPending &&
+            Vector3.Distance(transform.position, waypoint.position) <= agent.stoppingDistance + 0.15f)
         {
             patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
             waypoint = patrolPoints[patrolIndex];
-            if (waypoint != null)
-                agent.SetDestination(waypoint.position);
+            hasRequestedDestination = false;
         }
+        if (waypoint != null)
+            RequestDestination(waypoint.position);
     }
 
     private void TickSuspicious(bool seesPlayer)
@@ -181,10 +225,20 @@ public class SentinelAI : MonoBehaviour
 
         agent.isStopped = false;
         agent.speed = chaseSpeed;
-        if (Time.time >= nextDestinationUpdateAt)
+        agent.stoppingDistance = 0.2f;
+        if (Time.time >= nextDestinationUpdateAt && !agent.pathPending)
         {
-            agent.SetDestination(seesPlayer ? player.position : lastKnownPlayerPosition);
-            nextDestinationUpdateAt = Time.time + 0.2f;
+            Vector3 destination = lastKnownPlayerPosition;
+            if (seesPlayer)
+            {
+                float angle = (transform.GetSiblingIndex() * 137.5f) * Mathf.Deg2Rad;
+                Vector3 candidate = destination + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) *
+                    Mathf.Min(approachOffset, attackDistance * 0.7f);
+                NavMeshQueryFilter filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+                if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 1f, filter))
+                    destination = hit.position;
+            }
+            RequestDestination(destination);
         }
 
         if (seesPlayer && Vector3.Distance(transform.position, player.position) <= attackDistance)
@@ -199,14 +253,14 @@ public class SentinelAI : MonoBehaviour
             return;
         }
 
-        if (!seesPlayer)
+        if (!seesPlayer && Time.time - lastDirectSightAt > attackSightGrace)
         {
             ChangeState(SentinelState.Perseguir);
             return;
         }
 
         float distance = Vector3.Distance(transform.position, player.position);
-        if (distance > attackDistance + 0.35f)
+        if (distance > Mathf.Max(attackDistance, attackExitDistance))
         {
             ChangeState(SentinelState.Perseguir);
             return;
@@ -214,6 +268,8 @@ public class SentinelAI : MonoBehaviour
 
         agent.isStopped = true;
         FacePlayer();
+        if (!seesPlayer)
+            return;
         if (Time.time < nextAttackAt)
             return;
 
@@ -238,6 +294,7 @@ public class SentinelAI : MonoBehaviour
 
         agent.isStopped = false;
         agent.speed = patrolSpeed;
+        agent.stoppingDistance = stoppingDistance;
 
         if (patrolPoints == null || patrolPoints.Length == 0)
         {
@@ -252,10 +309,9 @@ public class SentinelAI : MonoBehaviour
             return;
         }
 
-        if (!agent.pathPending && (!agent.hasPath || agent.destination != waypoint.position))
-            agent.SetDestination(waypoint.position);
+        RequestDestination(waypoint.position);
 
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        if (!agent.pathPending && Vector3.Distance(transform.position, waypoint.position) <= agent.stoppingDistance + 0.15f)
             ChangeState(SentinelState.Patrulha);
     }
 
@@ -277,12 +333,22 @@ public class SentinelAI : MonoBehaviour
         if (rayDistance <= 0f)
             return true;
 
-        if (!Physics.Raycast(origin, toPlayer.normalized, out RaycastHit hit, rayDistance, visionMask, QueryTriggerInteraction.Ignore))
+        if (!Physics.Raycast(origin, toPlayer.normalized, out RaycastHit hit, rayDistance, visionMask.value & PlayerBoundaryPhysics.QueryMask, QueryTriggerInteraction.Ignore))
             return true;
 
         return hit.transform == player ||
                hit.transform.IsChildOf(player) ||
                hit.transform.root == player.root;
+    }
+
+    public void ReceiveAlert(Vector3 position)
+    {
+        if (playerHealth != null && playerHealth.Current <= 0)
+            return;
+        lastKnownPlayerPosition = position;
+        lastSeenAt = Time.time;
+        if (CurrentState == SentinelState.Patrulha || CurrentState == SentinelState.Retornar)
+            ChangeState(SentinelState.Suspeita);
     }
 
     private void ChangeState(SentinelState nextState)
@@ -292,10 +358,29 @@ public class SentinelAI : MonoBehaviour
 
         CurrentState = nextState;
         stateEnteredAt = Time.time;
-        if (nextState == SentinelState.Perseguir)
-            nextDestinationUpdateAt = 0f;
-        if (nextState == SentinelState.Atacar)
-            nextAttackAt = Time.time;
+        agent.updateRotation = nextState != SentinelState.Suspeita && nextState != SentinelState.Atacar;
+        hasRequestedDestination = false;
+    }
+
+    private void RequestDestination(Vector3 destination)
+    {
+        if (agent.pathPending || Time.time < nextDestinationUpdateAt)
+            return;
+        bool moved = !hasRequestedDestination ||
+            (destination - lastRequestedDestination).sqrMagnitude >= destinationTolerance * destinationTolerance;
+        bool needsRetry = !agent.hasPath || agent.pathStatus != NavMeshPathStatus.PathComplete;
+        if (!moved && (!needsRetry || Time.time < nextPathRetryAt))
+            return;
+        nextDestinationUpdateAt = Time.time + Mathf.Max(0.05f, destinationInterval);
+        nextPathRetryAt = Time.time + Mathf.Max(destinationInterval, pathRetryInterval);
+        lastRequestedDestination = destination;
+        hasRequestedDestination = true;
+        NavMeshQueryFilter filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+        if (NavMesh.SamplePosition(destination, out NavMeshHit hit, 1.5f, filter))
+        {
+            agent.SetDestination(hit.position);
+            DestinationRequests++;
+        }
     }
 
     private void FacePlayer()

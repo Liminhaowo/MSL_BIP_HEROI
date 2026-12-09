@@ -87,6 +87,24 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Dash",
+                    "type": "Button",
+                    "id": "0bb73f1a-03c4-462a-9fb9-fcf341f7bd31",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Melee",
+                    "type": "Button",
+                    "id": "0658d71a-ff50-463c-b7a1-b8b5bd81440e",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Pulse",
                     "type": "Button",
                     "id": "2a00dd4e-8c14-4b6f-9b4c-9d9f4e1f27a1",
@@ -396,19 +414,19 @@
                 },
                 {
                     "name": "",
-                    "id": "d9c4f2b1-73a5-4ae7-b18e-2df2f6e80101",
-                    "path": "<Keyboard>/q",
+                    "id": "6a048aad-c3e5-4214-a608-eaee387812fc",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Pulse",
+                    "action": "Melee",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "a7f3c82d-51e9-4cb6-8ad2-4fb071df3902",
-                    "path": "<Mouse>/rightButton",
+                    "id": "d9c4f2b1-73a5-4ae7-b18e-2df2f6e80101",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -500,7 +518,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Crouch",
+                    "action": "Dash",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
