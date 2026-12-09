@@ -161,7 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0221476ba06e56845958b43f43537c88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 5
+  speed: 6
   jumpHeight: 1.2
   gravity: -20
   cam: {fileID: 0}
@@ -170,6 +170,7 @@ MonoBehaviour:
   dashDistance: 5
   dashDuration: 0.2
   dashCooldown: 1.25
+  runFootOffset: 0.3
 --- !u!114 &7112138343944192959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,6 +229,11 @@ MonoBehaviour:
   range: 35
   coreWidth: 0.1
   glowWidth: 0.24
+  solarWidthMultiplier: 2.5
+  normalCoreColor: {r: 0.8, g: 0.98, b: 1, a: 1}
+  normalGlowColor: {r: 0.2, g: 0.8, b: 1, a: 1}
+  solarCoreColor: {r: 1, g: 0.94, b: 0.6, a: 1}
+  solarGlowColor: {r: 1, g: 0.55, b: 0.04, a: 1}
   material: {fileID: 0}
 --- !u!114 &2178947658924287316
 MonoBehaviour:
@@ -507,6 +513,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 2664098864995057252, guid: ab21a422cfe825d4287b646cca923e62, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: ebba35e4a9db4c94aa1e7f0f3252def0, type: 2}
     - target: {fileID: 2664098864995057252, guid: ab21a422cfe825d4287b646cca923e62, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

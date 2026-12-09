@@ -36,6 +36,11 @@ public static class CampaignSetup
     [MenuItem("BipRPG/Revisão 1.0/Integrar campanha Main")]
     public static void Integrar()
     {
+        if (GameObject.Find("AetherWorldExpansion") != null)
+        {
+            Debug.LogWarning("A campanha expandida já está montada; a integração antiga foi ignorada para preservar navegação e patrulhas.");
+            return;
+        }
         Scene scene = SceneManager.GetActiveScene();
         if (scene.path != MainPath || EditorApplication.isPlayingOrWillChangePlaymode)
         {

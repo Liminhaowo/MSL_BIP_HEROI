@@ -172,6 +172,11 @@ public static class Aula3Setup
     [MenuItem("BipRPG/Aula 3/Criar Patrulha de Sentinelas")]
     public static void CriarPatrulhaDeSentinelas()
     {
+        if (GameObject.Find("AetherWorldExpansion") != null)
+        {
+            Debug.LogWarning("A expansão do Pátio já usa grupos e patrulhas próprios; a montagem antiga foi ignorada.");
+            return;
+        }
         GameObject patio = FindPatio();
         if (patio == null)
             return;

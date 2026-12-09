@@ -11,10 +11,12 @@ public sealed class ChapterMenus : MonoBehaviour
     private static bool skipMain;
     private BipCamera cameraController;
     private Texture2D menuBackground;
+    private AetherMenuStage menuStage;
     private GUIStyle title, subtitle, body, small, button, rank;
     private int selected;
     private float enteredAt;
     public static bool BlocksGameplay { get; private set; }
+    public bool IsMainMenu => state == ScreenState.Main || ((state == ScreenState.Controls || state == ScreenState.Settings) && returnTo == ScreenState.Main);
     public static bool JustClosed => Time.frameCount <= closedFrame;
     private static int closedFrame = -1;
 
@@ -22,6 +24,12 @@ public sealed class ChapterMenus : MonoBehaviour
     {
         cameraController = Camera.main != null ? Camera.main.GetComponent<BipCamera>() : null;
         menuBackground = Resources.Load<Texture2D>("Aether/MenuBackground");
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            menuStage = gameObject.AddComponent<AetherMenuStage>();
+            if (!menuStage.Initialize(player.transform)) { Destroy(menuStage); menuStage = null; }
+        }
         if (skipMain) { skipMain = false; SetState(ScreenState.Playing); }
         else SetState(ScreenState.Main);
     }
@@ -44,18 +52,19 @@ public sealed class ChapterMenus : MonoBehaviour
         }
         if (state == ScreenState.Playing) return;
         int count = state == ScreenState.Main ? 4 : state == ScreenState.Pause ? 5 : state == ScreenState.Settings ? 4 : state == ScreenState.Controls ? 1 : 2;
-        if (keys.downArrowKey.wasPressedThisFrame || keys.sKey.wasPressedThisFrame) selected = (selected + 1) % count;
-        if (keys.upArrowKey.wasPressedThisFrame || keys.wKey.wasPressedThisFrame) selected = (selected + count - 1) % count;
+        if (keys.downArrowKey.wasPressedThisFrame || keys.sKey.wasPressedThisFrame) { selected = (selected + 1) % count; if (AetherSoundscape.Instance != null) AetherSoundscape.Instance.Selection(); }
+        if (keys.upArrowKey.wasPressedThisFrame || keys.wKey.wasPressedThisFrame) { selected = (selected + count - 1) % count; if (AetherSoundscape.Instance != null) AetherSoundscape.Instance.Selection(); }
         if (state == ScreenState.Settings)
         {
             float direction = keys.rightArrowKey.wasPressedThisFrame ? 1f : keys.leftArrowKey.wasPressedThisFrame ? -1f : 0f;
             if (direction != 0f && selected == 0 && cameraController != null) cameraController.sensitivity = Mathf.Clamp(cameraController.sensitivity + direction * 0.02f, 0.02f, 0.4f);
-            if (direction != 0f && selected == 1) AudioListener.volume = Mathf.Clamp01(AudioListener.volume + direction * 0.05f);
+            if (direction != 0f && selected == 1) AetherSoundscape.SaveVolume(AudioListener.volume + direction * 0.05f);
         }
         if (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame) Activate(selected);
     }
     private void Activate(int index)
     {
+        if (AetherSoundscape.Instance != null) AetherSoundscape.Instance.Confirm();
         if (state == ScreenState.Main)
         {
             if (index == 0) { ChapterStatistics.NewCampaign(); SetState(ScreenState.Playing); }
@@ -85,6 +94,7 @@ public sealed class ChapterMenus : MonoBehaviour
     private void SetState(ScreenState next)
     {
         state = next;
+        if (menuStage != null) menuStage.SetVisible(next == ScreenState.Main);
         selected = 0;
         enteredAt = Time.unscaledTime;
         BlocksGameplay = state != ScreenState.Playing;
@@ -173,6 +183,8 @@ public sealed class ChapterMenus : MonoBehaviour
     }
     private void DrawMain()
     {
+        if (menuStage != null && menuStage.Texture != null)
+            GUI.DrawTexture(new Rect(995f, 70f, 800f, 940f), menuStage.Texture, ScaleMode.ScaleToFit);
         Brand(132f, 120f);
         GUI.Label(new Rect(158f, 300f, 450f, 38f), "CAPÍTULO I  /  A JORNADA COMEÇA", small);
         Option(0, "JOGAR", 154f, 365f); Option(1, "CONTROLES", 154f, 443f);
@@ -193,8 +205,13 @@ public sealed class ChapterMenus : MonoBehaviour
         else if (state == ScreenState.Controls)
         {
             GUI.Label(new Rect(x,y-45f,540f,50f),"CONTROLES",subtitle);
-            GUI.Label(new Rect(x,y+20f,620f,330f),"WASD  —  MOVIMENTAR\nMOUSE  —  CÂMERA       ESPAÇO  —  PULAR\nSHIFT  —  CORRER          C  —  DASH\nLMB  —  LIGHTPULSE      RMB  —  MIRA\nQ  —  LIGHTBEAM           F  —  CORPO A CORPO\nE  —  INTERAGIR              ESC  —  PAUSA",body);
-            Option(0,"VOLTAR",x,y+390);
+            ControlGroup(x, y + 20f, "MOVIMENTAÇÃO", "WASD", "Andar", "SHIFT", "Correr", "ESPAÇO", "Pular");
+            ControlGroup(x + 305f, y + 20f, "CÂMERA", "MOUSE", "Olhar", "RMB", "Mirar", "", "");
+            ControlGroup(x, y + 180f, "COMBATE", "LMB", "LightPulse", "F", "Corpo a corpo", "", "");
+            ControlGroup(x + 305f, y + 180f, "HABILIDADES", "Q", "LightBeam", "C", "Dash", "", "");
+            ControlGroup(x, y + 320f, "INTERAÇÃO", "E", "Conversar", "", "", "", "");
+            ControlGroup(x + 305f, y + 320f, "SISTEMA", "ESC", "Pausar / voltar", "", "", "", "");
+            Option(0,"VOLTAR",x,y+465f);
         }
         else if (state == ScreenState.Settings)
         {
@@ -202,7 +219,8 @@ public sealed class ChapterMenus : MonoBehaviour
             GUI.Label(new Rect(x,y,550f,45f),$"SENSIBILIDADE DA CÂMERA   {(cameraController != null ? cameraController.sensitivity : 0f):F2}",body);
             if (cameraController != null) cameraController.sensitivity = GUI.HorizontalSlider(new Rect(x,y+55f,460f,30f),cameraController.sensitivity,0.02f,0.4f);
             GUI.Label(new Rect(x,y+110f,550f,45f),$"VOLUME GERAL   {AudioListener.volume:P0}",body);
-            AudioListener.volume = GUI.HorizontalSlider(new Rect(x,y+165f,460f,30f),AudioListener.volume,0f,1f);
+            float volume = GUI.HorizontalSlider(new Rect(x,y+165f,460f,30f),AudioListener.volume,0f,1f);
+            if (!Mathf.Approximately(volume, AudioListener.volume)) AetherSoundscape.SaveVolume(volume);
             Option(2,Screen.fullScreen ? "TELA CHEIA  •  ATIVA" : "TELA CHEIA  •  DESATIVADA",x,y+225f);
             Option(3,"VOLTAR",x,y+305f);
         }
@@ -211,6 +229,22 @@ public sealed class ChapterMenus : MonoBehaviour
             GUI.Label(new Rect(x,y-30f,620f,60f),"BIP FICOU SEM ENERGIA",body);
             Option(0,"TENTAR NOVAMENTE",x,y+65f); Option(1,"MENU PRINCIPAL",x,y+145f);
         }
+    }
+    private void ControlGroup(float x, float y, string heading, string k1, string v1, string k2, string v2, string k3, string v3)
+    {
+        GUI.Label(new Rect(x, y, 285f, 25f), heading, small);
+        Block(new Rect(x, y + 27f, 260f, 1f), AetherPalette.Alpha(AetherPalette.Cyan, 0.5f));
+        ControlRow(x, y + 34f, k1, v1);
+        ControlRow(x, y + 70f, k2, v2);
+        ControlRow(x, y + 106f, k3, v3);
+    }
+    private void ControlRow(float x, float y, string key, string description)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        Block(new Rect(x, y, 100f, 28f), AetherPalette.Alpha(AetherPalette.Steel, 0.95f));
+        Block(new Rect(x, y, 3f, 28f), AetherPalette.Cyan);
+        GUI.Label(new Rect(x + 9f, y, 88f, 28f), key, small);
+        GUI.Label(new Rect(x + 110f, y, 170f, 28f), description, small);
     }
     private void DrawVictory()
     {
@@ -223,7 +257,7 @@ public sealed class ChapterMenus : MonoBehaviour
         if (stats != null && stats.Finished)
         {
             string value = stats.Rank;
-            rank.normal.textColor = value.StartsWith("S") ? AetherPalette.Gold : value.StartsWith("A") ? AetherPalette.Cyan : value.StartsWith("B") ? AetherPalette.Mint : AetherPalette.White;
+            rank.normal.textColor = value.StartsWith("S") ? AetherPalette.Gold : value.StartsWith("A") ? AetherPalette.Cyan : value.StartsWith("B") ? new Color(0.75f, 0.82f, 0.87f) : value.StartsWith("C") ? new Color(0.75f, 0.46f, 0.25f) : new Color(0.55f, 0.59f, 0.62f);
             if (elapsed >= 0.65f)
             {
                 RankEmblem(new Vector2(1390f,425f),rank.normal.textColor);
@@ -231,7 +265,7 @@ public sealed class ChapterMenus : MonoBehaviour
                 GUI.Label(new Rect(1190f,580f,460f,55f),value,body);
             }
             if (elapsed >= 0.2f) GUI.Label(new Rect(170f,350f,900f,260f),
-                $"SENTINELAS DA PROVAÇÃO     {stats.RequiredDefeated}/6\nIMPERADOR RUBRO                 DERROTADO\nTEMPO                                          {Mathf.FloorToInt(stats.TimeElapsed / 60f):00}:{Mathf.FloorToInt(stats.TimeElapsed % 60f):00}\nDANO RECEBIDO                          {stats.DamageReceived}\nPONTUAÇÃO                                  {stats.Score:N0}",body);
+                $"SENTINELAS DA PROVAÇÃO     {stats.RequiredDefeated}/6\nSENTINELAS INVOCADAS          {stats.SummonedDefeated}\nIMPERADOR RUBRO                 {(QuestFlags.BossDefeated ? "DERROTADO" : "—")}\nTEMPO                                          {Mathf.FloorToInt(stats.TimeElapsed / 60f):00}:{Mathf.FloorToInt(stats.TimeElapsed % 60f):00}\nDANO RECEBIDO                          {stats.DamageReceived}\nPONTUAÇÃO                                  {stats.Score:N0}",body);
             string precision = "PULSE  " + (stats.PulsesFired > 0 ? stats.PulseAccuracy.ToString("P0") : "—") + "     BEAM  " + (stats.BeamDuration > 0 ? stats.BeamAccuracy.ToString("P0") : "—");
             GUI.Label(new Rect(170f,635f,900f,50f),precision,small);
             GUI.Label(new Rect(170f,685f,900f,45f),$"MORTES  {ChapterStatistics.SessionDeaths}    REINÍCIOS  {ChapterStatistics.SessionRestarts}",small);
@@ -244,10 +278,16 @@ public sealed class ChapterMenus : MonoBehaviour
         Matrix4x4 previous = GUI.matrix;
         GUIUtility.RotateAroundPivot(45f, center);
         float half = 153f;
+        Block(new Rect(center.x-half+10f,center.y-half+10f,half*2f-20f,half*2f-20f),AetherPalette.Alpha(AetherPalette.Void,0.65f));
         Block(new Rect(center.x-half,center.y-half,half*2f,4f),color);
         Block(new Rect(center.x-half,center.y+half-4f,half*2f,4f),color);
         Block(new Rect(center.x-half,center.y-half,4f,half*2f),color);
         Block(new Rect(center.x+half-4f,center.y-half,4f,half*2f),color);
+        float inner = half - 18f;
+        Block(new Rect(center.x-inner,center.y-inner,inner*2f,2f),AetherPalette.Alpha(color,0.45f));
+        Block(new Rect(center.x-inner,center.y+inner-2f,inner*2f,2f),AetherPalette.Alpha(color,0.45f));
+        Block(new Rect(center.x-inner,center.y-inner,2f,inner*2f),AetherPalette.Alpha(color,0.45f));
+        Block(new Rect(center.x+inner-2f,center.y-inner,2f,inner*2f),AetherPalette.Alpha(color,0.45f));
         GUI.matrix = previous;
     }
     private void OnDestroy() { BlocksGameplay = false; Time.timeScale = 1f; }

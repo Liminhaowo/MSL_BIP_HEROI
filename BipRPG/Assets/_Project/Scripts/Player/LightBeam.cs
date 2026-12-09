@@ -20,6 +20,11 @@ public sealed class LightBeam : MonoBehaviour
     [Header("Efeito visual")]
     public float coreWidth = 0.1f;
     public float glowWidth = 0.24f;
+    [Min(1f)] public float solarWidthMultiplier = 2.5f;
+    public Color normalCoreColor = new Color(0.8f, 0.98f, 1f);
+    public Color normalGlowColor = new Color(0.2f, 0.8f, 1f);
+    public Color solarCoreColor = new Color(1f, 0.94f, 0.6f);
+    public Color solarGlowColor = new Color(1f, 0.55f, 0.04f);
     public Material material;
 
     public float Energy { get; private set; }
@@ -37,8 +42,12 @@ public sealed class LightBeam : MonoBehaviour
     private GameObject visual;
     private LineRenderer core;
     private LineRenderer glow;
+    private LineRenderer middle;
     private Transform originEffect;
     private Transform impactEffect;
+    private Renderer originRenderer;
+    private Renderer impactRenderer;
+    private Material visualMaterial;
     private Health previousTarget;
     private float tickTime;
     private float fractionalDamage;
@@ -63,7 +72,7 @@ public sealed class LightBeam : MonoBehaviour
             aimCamera = Camera.main.GetComponent<BipCamera>();
         bool held = action != null && action.IsPressed();
         bool allowed = QuestFlags.HasLightPulse && combat != null && combat.isActiveAndEnabled &&
-            (movement == null || (movement.isActiveAndEnabled && !movement.IsDashing)) && combat.firePoint != null &&
+            (movement == null || (movement.isActiveAndEnabled && !movement.IsDashing && !movement.TransferLocked)) && combat.firePoint != null &&
             (ownHealth == null || ownHealth.Current > 0) && !DialogueUI.Busy && !ChapterMenus.BlocksGameplay && !ChapterMenus.JustClosed && (ChapterProgression.Instance == null || !ChapterProgression.Instance.GameplayLocked) && Application.isFocused &&
             Time.timeScale > 0f && (aimCamera == null || (aimCamera.CursorLocked && !aimCamera.CapturedThisFrame));
 
@@ -123,6 +132,12 @@ public sealed class LightBeam : MonoBehaviour
         StopChannel();
     }
 
+    private void OnDestroy()
+    {
+        if (visualMaterial != null)
+            Destroy(visualMaterial);
+    }
+
     private void OnApplicationFocus(bool focused)
     {
         if (!focused)
@@ -133,15 +148,23 @@ public sealed class LightBeam : MonoBehaviour
     {
         if (solar == null) solar = GetComponentInParent<SolarAwakening>();
         bool solarActive = solar != null && solar.Active;
-        core.startWidth = core.endWidth = coreWidth * (solarActive ? 1.5f : 1f);
-        glow.startWidth = glow.endWidth = glowWidth * (solarActive ? 1.5f : 1f);
-        Color beamColor = solarActive ? new Color(1f, 0.65f, 0.1f) : new Color(0.2f, 0.8f, 1f);
-        glow.startColor = glow.endColor = beamColor;
-        if (beamProperties == null) beamProperties = new MaterialPropertyBlock();
-        glow.GetPropertyBlock(beamProperties);
-        beamProperties.SetColor("_BaseColor", beamColor);
-        beamProperties.SetColor("_EmissionColor", beamColor * 2f);
-        glow.SetPropertyBlock(beamProperties);
+        float widthMultiplier = solarActive ? Mathf.Max(1f, solarWidthMultiplier) : 1f;
+        float innerWidth = Mathf.Max(0.01f, coreWidth) * widthMultiplier;
+        float outerWidth = Mathf.Max(coreWidth, glowWidth) * widthMultiplier;
+        core.startWidth = core.endWidth = innerWidth;
+        middle.startWidth = middle.endWidth = (innerWidth + outerWidth) * 0.5f;
+        glow.startWidth = glow.endWidth = outerWidth;
+        Color coreColor = solarActive ? solarCoreColor : normalCoreColor;
+        Color glowColor = solarActive ? solarGlowColor : normalGlowColor;
+        Color middleColor = Color.Lerp(coreColor, glowColor, 0.5f);
+        SetVisualColor(core, coreColor);
+        SetVisualColor(middle, middleColor);
+        SetVisualColor(glow, glowColor);
+        SetVisualColor(originRenderer, middleColor);
+        SetVisualColor(impactRenderer, middleColor);
+        float pulse = solarActive ? 1f + Mathf.Sin(Time.time * 10f) * 0.06f : 1f;
+        originEffect.localScale = Vector3.one * (solarActive ? 0.36f : 0.22f) * pulse;
+        impactEffect.localScale = Vector3.one * (solarActive ? 0.46f : 0.3f) * pulse;
         Vector3 start = combat.firePoint.position;
         Vector3 target = aimCamera != null ? aimCamera.AimPoint() : start + combat.firePoint.forward * range;
         Vector3 desired = target - start;
@@ -194,6 +217,8 @@ public sealed class LightBeam : MonoBehaviour
 
         core.SetPosition(0, start);
         core.SetPosition(1, end);
+        middle.SetPosition(0, start);
+        middle.SetPosition(1, end);
         glow.SetPosition(0, start);
         glow.SetPosition(1, end);
         originEffect.position = start;
@@ -246,13 +271,30 @@ public sealed class LightBeam : MonoBehaviour
         visual.transform.SetParent(transform, false);
         Renderer pulse = combat.lightPulsePrefab != null ? combat.lightPulsePrefab.GetComponentInChildren<Renderer>() : null;
         Material source = material != null ? material : pulse != null ? pulse.sharedMaterial : null;
-        glow = CreateLine("Brilho", glowWidth, new Color(0.2f, 0.8f, 1f), source);
-        core = CreateLine("Núcleo", coreWidth, Color.white, source);
-        originEffect = CreateOrb("Emissão", source, 0.22f);
-        impactEffect = CreateOrb("Impacto", source, 0.3f);
+        Shader fallback = Shader.Find("Universal Render Pipeline/Lit");
+        if (source != null) visualMaterial = new Material(source);
+        else if (fallback != null) visualMaterial = new Material(fallback);
+        if (visualMaterial != null)
+        {
+            visualMaterial.EnableKeyword("_EMISSION");
+            visualMaterial.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            visualMaterial.SetFloat("_Surface", 1f);
+            visualMaterial.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            visualMaterial.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            visualMaterial.SetFloat("_ZWrite", 0f);
+            visualMaterial.SetOverrideTag("RenderType", "Transparent");
+            visualMaterial.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        }
+        glow = CreateLine("Brilho", glowWidth, visualMaterial, 0);
+        middle = CreateLine("Camada intermediária", (coreWidth + glowWidth) * 0.5f, visualMaterial, 1);
+        core = CreateLine("Núcleo", coreWidth, visualMaterial, 2);
+        originEffect = CreateOrb("Emissão", visualMaterial, 0.22f);
+        impactEffect = CreateOrb("Impacto", visualMaterial, 0.3f);
+        originRenderer = originEffect.GetComponent<Renderer>();
+        impactRenderer = impactEffect.GetComponent<Renderer>();
     }
 
-    private LineRenderer CreateLine(string objectName, float width, Color color, Material source)
+    private LineRenderer CreateLine(string objectName, float width, Material source, int order)
     {
         GameObject child = new GameObject(objectName);
         child.transform.SetParent(visual.transform, false);
@@ -260,13 +302,21 @@ public sealed class LightBeam : MonoBehaviour
         line.sharedMaterial = source;
         line.positionCount = 2;
         line.useWorldSpace = true;
+        line.sortingOrder = order;
         line.startWidth = line.endWidth = Mathf.Max(0.01f, width);
-        line.startColor = line.endColor = color;
-        MaterialPropertyBlock properties = new MaterialPropertyBlock();
-        properties.SetColor("_BaseColor", color);
-        properties.SetColor("_EmissionColor", color * 2f);
-        line.SetPropertyBlock(properties);
+        line.startColor = line.endColor = Color.white;
         return line;
+    }
+
+    private void SetVisualColor(Renderer target, Color color)
+    {
+        if (target == null) return;
+        if (beamProperties == null) beamProperties = new MaterialPropertyBlock();
+        beamProperties.Clear();
+        beamProperties.SetColor("_BaseColor", color);
+        beamProperties.SetColor("_Color", color);
+        beamProperties.SetColor("_EmissionColor", color * 2f);
+        target.SetPropertyBlock(beamProperties);
     }
 
     private Transform CreateOrb(string objectName, Material source, float size)

@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movimento")]
-    public float speed = 5f;
+    public float speed = 6f;
     public float jumpHeight = 1.2f;
     public float gravity = -20f;
     public Transform cam;
@@ -17,7 +17,10 @@ public class PlayerMovement : MonoBehaviour
     public float dashDistance = 5f;
     public float dashDuration = 0.2f;
     public float dashCooldown = 1.25f;
+    [Header("Alinhamento visual")]
+    [Min(0f)] public float runFootOffset = 0.30f;
     public bool IsDashing { get; private set; }
+    public bool TransferLocked { get; private set; }
     public float DashRemaining => Mathf.Max(0f, nextDashAt - Time.time);
 
     private CharacterController controller;
@@ -34,6 +37,8 @@ public class PlayerMovement : MonoBehaviour
     private TrailRenderer dashTrail;
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private BipCamera orbitCamera;
+    private Transform visualModel;
+    private Vector3 visualRestPosition;
 
     private void Awake()
     {
@@ -48,6 +53,31 @@ public class PlayerMovement : MonoBehaviour
         sprintAction = InputSystem.actions.FindAction("Sprint");
         dashAction = InputSystem.actions.FindAction("Dash");
         beam = GetComponentInChildren<LightBeam>();
+        if (animator != null && animator.transform.parent == transform && animator.transform.name == "Model")
+        {
+            visualModel = animator.transform;
+            visualRestPosition = visualModel.localPosition;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (visualModel == null || animator == null || !animator.isActiveAndEnabled || animator.layerCount == 0) return;
+        bool currentRun = animator.GetCurrentAnimatorStateInfo(0).IsName("Run");
+        float weight = currentRun ? 1f : 0f;
+        if (animator.IsInTransition(0))
+        {
+            bool nextRun = animator.GetNextAnimatorStateInfo(0).IsName("Run");
+            float transition = Mathf.Clamp01(animator.GetAnimatorTransitionInfo(0).normalizedTime);
+            weight = Mathf.Lerp(currentRun ? 1f : 0f, nextRun ? 1f : 0f, transition);
+        }
+        visualModel.localPosition = visualRestPosition - Vector3.up * (Mathf.Max(0f, runFootOffset) * weight);
+    }
+
+    private void OnDisable()
+    {
+        if (visualModel != null) visualModel.localPosition = visualRestPosition;
+        if (animator != null) animator.speed = 1f;
     }
 
     private void Start()
@@ -65,7 +95,7 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         bool alive = health == null || health.Current > 0;
-        bool canControl = alive && !DialogueUI.Busy && (ChapterProgression.Instance == null || !ChapterProgression.Instance.GameplayLocked) && Application.isFocused && Time.timeScale > 0f;
+        bool canControl = alive && !TransferLocked && !DialogueUI.Busy && (ChapterProgression.Instance == null || !ChapterProgression.Instance.GameplayLocked) && Application.isFocused && Time.timeScale > 0f;
         Vector2 input = canControl && moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
         Vector3 horizontal = Vector3.zero;
 
@@ -92,6 +122,7 @@ public class PlayerMovement : MonoBehaviour
             dashEndAt = Time.time + Mathf.Max(0.01f, dashDuration);
             nextDashAt = Time.time + Mathf.Max(0f, dashCooldown);
             IsDashing = true;
+            if (AetherSoundscape.Instance != null) AetherSoundscape.Instance.Dash();
             if (ChapterStatistics.Instance != null) ChapterStatistics.Instance.DashUsed();
             if (beam != null) beam.StopChannel();
             if (dashTrail == null)
@@ -148,10 +179,34 @@ public class PlayerMovement : MonoBehaviour
 
         if (animator != null)
         {
-            animator.speed = sprinting ? Mathf.Max(1f, sprintMultiplier) : 1f;
+            AnimatorStateInfo currentState = animator.GetCurrentAnimatorStateInfo(0);
+            bool runningAnimation = currentState.IsName("Run") &&
+                (!animator.IsInTransition(0) || animator.GetNextAnimatorStateInfo(0).IsName("Run"));
+            animator.speed = sprinting && horizontal.sqrMagnitude > 0.0001f && runningAnimation
+                ? Mathf.Max(1f, sprintMultiplier) : 1f;
             float speedValue = horizontal.sqrMagnitude > 0.0001f ? 1f : 0f;
             float current = animator.GetFloat(SpeedHash);
             animator.SetFloat(SpeedHash, Mathf.MoveTowards(current, speedValue, 5f * Time.deltaTime));
         }
+    }
+
+    public void SetTransferLock(bool locked)
+    {
+        TransferLocked = locked;
+        if (!locked) return;
+        IsDashing = false;
+        if (dashTrail != null) dashTrail.emitting = false;
+        if (beam != null) beam.StopChannel();
+    }
+
+    public bool TransferTo(Vector3 position, Quaternion rotation)
+    {
+        if (controller == null || !controller.enabled || !TransferLocked) return false;
+        controller.enabled = false;
+        transform.SetPositionAndRotation(position, rotation);
+        verticalVelocity = Vector3.zero;
+        Physics.SyncTransforms();
+        controller.enabled = true;
+        return true;
     }
 }

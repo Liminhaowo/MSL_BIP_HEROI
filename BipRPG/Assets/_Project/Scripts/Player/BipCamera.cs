@@ -59,6 +59,11 @@ public sealed class BipCamera : MonoBehaviour
             IsAiming = false;
             return;
         }
+        if (target != null && target.TryGetComponent(out PlayerMovement movement) && movement.TransferLocked)
+        {
+            IsAiming = false;
+            return;
+        }
         if (!cursorLocked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             SetCursor(true);
@@ -105,6 +110,20 @@ public sealed class BipCamera : MonoBehaviour
                 closest = hit.distance;
         }
         return ray.GetPoint(closest);
+    }
+
+    public void SnapToTarget()
+    {
+        if (target == null) return;
+        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+        Vector3 pivot = target.position + Vector3.up * targetHeight;
+        Vector3 desired = pivot + rotation * (Vector3.right * (IsAiming ? shoulderOffset : 0f) -
+                                              Vector3.forward * (IsAiming ? aimDistance : distance));
+        Vector3 direction = desired - pivot;
+        if (direction.sqrMagnitude > 0.0001f && Physics.SphereCast(pivot, cameraRadius, direction.normalized,
+            out RaycastHit hit, direction.magnitude, scenery.value & PlayerBoundaryPhysics.QueryMask, QueryTriggerInteraction.Ignore))
+            desired = pivot + direction.normalized * Mathf.Max(0.05f, hit.distance - 0.05f);
+        transform.SetPositionAndRotation(desired, rotation);
     }
 
     private void SetCursor(bool locked)

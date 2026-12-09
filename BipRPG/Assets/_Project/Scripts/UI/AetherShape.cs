@@ -4,7 +4,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class AetherShape : MaskableGraphic
 {
-    public enum Geometry { Ring, Diamond, Hexagon }
+    public enum Geometry { Ring, Diamond, Hexagon, CutPanel }
     [Header("Geometria visual")]
     public Geometry geometry = Geometry.Ring;
     [Range(0f, 1f)] public float fill = 1f;
@@ -21,6 +21,19 @@ public sealed class AetherShape : MaskableGraphic
     {
         vh.Clear();
         Rect r = GetPixelAdjustedRect();
+        if (geometry == Geometry.CutPanel)
+        {
+            float cut = Mathf.Min(24f, Mathf.Min(r.width, r.height) * 0.2f);
+            Vector2[] points = {
+                new Vector2(r.xMin + cut, r.yMin), new Vector2(r.xMax - cut, r.yMin),
+                new Vector2(r.xMax, r.yMin + cut), new Vector2(r.xMax, r.yMax - cut),
+                new Vector2(r.xMax - cut, r.yMax), new Vector2(r.xMin + cut, r.yMax),
+                new Vector2(r.xMin, r.yMax - cut), new Vector2(r.xMin, r.yMin + cut)
+            };
+            foreach (Vector2 point in points) vh.AddVert(point, color, Vector2.zero);
+            for (int i = 1; i < points.Length - 1; i++) vh.AddTriangle(0, i, i + 1);
+            return;
+        }
         Vector2 center = r.center;
         float rx = r.width * 0.5f, ry = r.height * 0.5f;
         int n = geometry == Geometry.Diamond ? 4 : geometry == Geometry.Hexagon ? 6 : Mathf.Max(8, segments);

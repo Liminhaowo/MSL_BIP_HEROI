@@ -167,9 +167,9 @@ public class BossController : MonoBehaviour, IStunnable
         }
         if (currentState == null)
             ChangeState(new SleepState(this));
-        if (currentState is SleepState && ChapterProgression.Instance != null && !ChapterProgression.Instance.ForgeAccessible)
+        if (currentState is SleepState && ChapterProgression.Instance != null && !ChapterProgression.Instance.CanWakeBoss)
             wakeUp = false;
-        if (currentState is SleepState && (ChapterProgression.Instance == null || ChapterProgression.Instance.ForgeAccessible) && wakeDistance > 0f && player != null &&
+        if (currentState is SleepState && (ChapterProgression.Instance == null || ChapterProgression.Instance.CanWakeBoss) && wakeDistance > 0f && player != null &&
             (!requireLightPulse || QuestFlags.HasLightPulse) &&
             (player.position - transform.position).sqrMagnitude <= wakeDistance * wakeDistance)
             wakeUp = true;

@@ -41,7 +41,7 @@ public class PlayerCombat : MonoBehaviour
     private void Update()
     {
         if (DialogueUI.Busy || ChapterMenus.BlocksGameplay || ChapterMenus.JustClosed || (ChapterProgression.Instance != null && ChapterProgression.Instance.GameplayLocked) || !Application.isFocused || Time.timeScale <= 0f ||
-            (movement != null && (!movement.isActiveAndEnabled || movement.IsDashing)) || (ownHealth != null && ownHealth.Current == 0))
+            (movement != null && (!movement.isActiveAndEnabled || movement.IsDashing || movement.TransferLocked)) || (ownHealth != null && ownHealth.Current == 0))
             return;
         if (aimCamera == null && Camera.main != null)
             aimCamera = Camera.main.GetComponent<BipCamera>();
@@ -143,6 +143,7 @@ public class PlayerCombat : MonoBehaviour
         SolarAwakening solar = GetComponentInParent<SolarAwakening>();
         if (solar != null && solar.Active) pulse.ConfigureSolar(solar.pulseDamage);
         pulse.Initialize(movement != null ? movement.transform : transform, enemyLayers, direction, pulseSpeed);
+        if (AetherSoundscape.Instance != null) AetherSoundscape.Instance.Pulse();
         if (ChapterStatistics.Instance != null) ChapterStatistics.Instance.PulseFired();
         nextPulseTime = Time.time + Mathf.Max(0f, pulseCooldown);
     }

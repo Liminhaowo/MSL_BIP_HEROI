@@ -6,6 +6,14 @@ using UnityEngine.AI;
 
 public static class Revision22Diagnostics
 {
+    [MenuItem("BipRPG/Revisão 2.2/Diagnóstico manual/Abrir diálogo temporariamente")]
+    private static void OpenDialogueTemporarily()
+    {
+        if (!EditorApplication.isPlaying || DialogueUI.Busy) return;
+        Interactable lumen = UnityEngine.Object.FindAnyObjectByType<Interactable>();
+        if (DialogueUI.Instance != null && lumen != null && lumen.dialogue != null)
+            DialogueUI.Instance.Open(lumen.dialogue, lumen.transform);
+    }
     [MenuItem("BipRPG/Revisão 2.2/Diagnóstico manual/Habilitar magia temporariamente")]
     private static void UnlockMagicTemporarily()
     {
@@ -60,6 +68,7 @@ public static class Revision22Diagnostics
     [MenuItem("BipRPG/Revisão 2.2/Diagnóstico manual/Posicionar no Pátio", true)]
     [MenuItem("BipRPG/Revisão 2.2/Diagnóstico manual/Posicionar na Forja", true)]
     [MenuItem("BipRPG/Revisão 2.2/Diagnóstico manual/Registrar estado das sentinelas", true)]
+    [MenuItem("BipRPG/Revisão 2.2/Diagnóstico manual/Abrir diálogo temporariamente", true)]
     private static bool IsPlaying() => EditorApplication.isPlaying;
 
     private static void PlaceOnHumanoidMesh(Vector3 desired)

@@ -8,6 +8,7 @@ public sealed class AetherHud : MonoBehaviour
     private CampaignStatus status;
     private Health player;
     private PlayerMovement movement;
+    private CharacterController playerController;
     private LightBeam beam;
     private SolarAwakening solar;
     private BipCamera cameraController;
@@ -16,6 +17,7 @@ public sealed class AetherHud : MonoBehaviour
     private RectTransform bossPanel;
     private AetherShape healthFill;
     private Image dashFill, bossFill;
+    private RectTransform dashTrack;
     private Image[] energySegments;
     private TMP_Text healthText, dashText, energyText, objectiveText, counterText, bossText;
     private GameObject reticle, hitMarker;
@@ -32,6 +34,7 @@ public sealed class AetherHud : MonoBehaviour
         if (player != null)
         {
             movement = player.GetComponent<PlayerMovement>();
+            playerController = player.GetComponent<CharacterController>();
             beam = player.GetComponentInChildren<LightBeam>(true);
             solar = player.GetComponent<SolarAwakening>();
         }
@@ -82,27 +85,30 @@ public sealed class AetherHud : MonoBehaviour
         RectTransform root = Node(transform, "AetherHUD", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         group = root.gameObject.AddComponent<CanvasGroup>();
         group.interactable = false; group.blocksRaycasts = false;
-        RectTransform health = Node(root, "Vitalidade", new Vector2(0,1), new Vector2(0,1), new Vector2(132,-126), new Vector2(180,180));
-        Shape(health, "Fundo", AetherShape.Geometry.Ring, new Vector2(176,176), AetherPalette.Alpha(AetherPalette.Void, 0.88f), 1f);
-        Shape(health, "Base", AetherShape.Geometry.Ring, new Vector2(176,176), AetherPalette.Alpha(AetherPalette.Steel, 0.9f), 0.16f);
-        Shape(health, "Orbita", AetherShape.Geometry.Ring, new Vector2(164,164), AetherPalette.Alpha(AetherPalette.Green, 0.35f), 0.018f);
-        healthFill = Shape(health, "Vida", AetherShape.Geometry.Ring, new Vector2(148,148), AetherPalette.Green, 0.10f);
-        Shape(health, "Nucleo", AetherShape.Geometry.Diamond, new Vector2(44,44), AetherPalette.Alpha(AetherPalette.Cyan, 0.85f), 0.14f);
-        healthText = Label(health, "VidaAtual", new Vector2(0,-41), new Vector2(155,32), "", 23, TextAlignmentOptions.Center, AetherPalette.White);
-        Label(health, "Titulo", new Vector2(0,-105), new Vector2(160,30), "VITALIDADE", 15, TextAlignmentOptions.Center, AetherPalette.White);
+        RectTransform health = Node(root, "Vitalidade", new Vector2(0,1), new Vector2(0,1), new Vector2(145,-136), new Vector2(220,220));
+        Shape(health, "Fundo", AetherShape.Geometry.Ring, new Vector2(216,216), AetherPalette.Alpha(AetherPalette.Void, 0.9f), 1f);
+        Shape(health, "Base", AetherShape.Geometry.Ring, new Vector2(216,216), AetherPalette.Alpha(AetherPalette.Steel, 0.95f), 0.14f);
+        Shape(health, "Orbita", AetherShape.Geometry.Ring, new Vector2(204,204), AetherPalette.Alpha(AetherPalette.Cyan, 0.65f), 0.018f);
+        healthFill = Shape(health, "Vida", AetherShape.Geometry.Ring, new Vector2(180,180), AetherPalette.Green, 0.09f);
+        Shape(health, "Visor", AetherShape.Geometry.Hexagon, new Vector2(68,52), AetherPalette.Alpha(AetherPalette.Cyan, 0.85f), 0.10f);
+        ImageBar(health, new Vector2(-12, 0), new Vector2(7, 12), AetherPalette.Cyan);
+        ImageBar(health, new Vector2(12, 0), new Vector2(7, 12), AetherPalette.Cyan);
+        healthText = Label(health, "VidaAtual", new Vector2(0,-56), new Vector2(145,28), "", 22, TextAlignmentOptions.Center, AetherPalette.White);
+        Label(health, "Titulo", new Vector2(0,-122), new Vector2(160,26), "VITALIDADE", 15, TextAlignmentOptions.Center, AetherPalette.White);
 
-        RectTransform dash = Node(root, "Dash", Vector2.zero, Vector2.zero, new Vector2(35,161), new Vector2(245,56), new Vector2(0,0));
-        Panel(dash, AetherPalette.Alpha(AetherPalette.Void, 0.82f));
-        RectTransform dashTrack = Node(dash, "Trilho", Vector2.zero, Vector2.one, new Vector2(42,8), new Vector2(-54,-35), new Vector2(0,0));
+        RectTransform dash = Node(root, "Dash", Vector2.zero, Vector2.zero, new Vector2(35,161), new Vector2(285,64), new Vector2(0,0));
+        AddHudFrame(dash, AetherPalette.Mint);
+        dashTrack = Node(dash, "Trilho", Vector2.zero, Vector2.one, new Vector2(42,8), new Vector2(-54,-35), new Vector2(0,0));
         Panel(dashTrack, AetherPalette.Alpha(AetherPalette.Steel, 0.95f));
-        dashFill = Fill(dashTrack, AetherPalette.Mint);
+        RectTransform dashFillRect = Node(dashTrack, "Preenchimento", Vector2.zero, new Vector2(0,1), Vector2.zero, Vector2.zero, new Vector2(0,0.5f));
+        dashFill = Panel(dashFillRect, AetherPalette.Mint);
         Shape(Node(dash,"Icone",new Vector2(0,0.5f),new Vector2(0,0.5f),new Vector2(22,0),new Vector2(25,25)),"Losango",AetherShape.Geometry.Diamond,new Vector2(25,25),AetherPalette.Mint,0.18f);
-        dashText = Label(dash, "Estado", new Vector2(20,12), new Vector2(204,23), "DASH  [C]", 17, TextAlignmentOptions.Left, AetherPalette.White);
+        dashText = Label(dash, "Estado", new Vector2(20,14), new Vector2(225,23), "DASH  [C]", 17, TextAlignmentOptions.Left, AetherPalette.White);
 
-        beamPanel = Node(root, "Energia", Vector2.zero, Vector2.zero, new Vector2(35,73), new Vector2(350,76), new Vector2(0,0));
-        Panel(beamPanel, AetherPalette.Alpha(AetherPalette.Void, 0.88f));
+        beamPanel = Node(root, "Energia", Vector2.zero, Vector2.zero, new Vector2(35,65), new Vector2(410,82), new Vector2(0,0));
+        AddHudFrame(beamPanel, AetherPalette.Cyan);
         Shape(Node(beamPanel,"Icone",new Vector2(0,0.5f),new Vector2(0,0.5f),new Vector2(31,0),new Vector2(46,46)),"Nucleo",AetherShape.Geometry.Hexagon,new Vector2(46,46),AetherPalette.Cyan,0.10f);
-        energyText = Label(beamPanel, "Estado", new Vector2(37,17), new Vector2(260,25), "LIGHTBEAM [Q]", 18, TextAlignmentOptions.Left, AetherPalette.White);
+        energyText = Label(beamPanel, "Estado", new Vector2(37,18), new Vector2(330,25), "LIGHTBEAM [Q]", 17, TextAlignmentOptions.Left, AetherPalette.White);
         energySegments = new Image[12];
         RectTransform track = Node(beamPanel,"Segmentos",new Vector2(0,0),new Vector2(1,0),new Vector2(67,12),new Vector2(-80,18),new Vector2(0,0));
         for (int i = 0; i < energySegments.Length; i++)
@@ -115,7 +121,7 @@ public sealed class AetherHud : MonoBehaviour
         }
 
         RectTransform objective = Node(root, "Objetivo", Vector2.one, Vector2.one, new Vector2(-34,-35), new Vector2(430,105), Vector2.one);
-        Panel(objective, AetherPalette.Alpha(AetherPalette.Void, 0.8f));
+        AddHudFrame(objective, AetherPalette.Violet);
         counterText = Label(objective,"Contagem",new Vector2(-170,0),new Vector2(70,65),"",34,TextAlignmentOptions.Center,AetherPalette.Violet);
         objectiveText = Label(objective,"Missao",new Vector2(35,0),new Vector2(330,80),"",20,TextAlignmentOptions.MidlineLeft,AetherPalette.White);
 
@@ -148,15 +154,15 @@ public sealed class AetherHud : MonoBehaviour
         healthFill.SetFill(shownHealth);
         healthFill.color = currentHealth <= 0.25f ? AetherPalette.Ruby : currentHealth <= 0.5f ? AetherPalette.Gold : AetherPalette.Green;
         Set(healthText,$"{player.Current} / {player.maxHealth}");
-        bool unavailable = DialogueUI.Busy || menu || cinematic || player.Current <= 0;
+        bool unavailable = DialogueUI.Busy || menu || cinematic || player.Current <= 0 || !Application.isFocused || Time.timeScale <= 0f;
         if (movement != null)
         {
             float cooldown = Mathf.Max(0.001f,movement.dashCooldown);
             float ready = 1f - Mathf.Clamp01(movement.DashRemaining / cooldown);
-            SetFill(dashFill,ready);
+            // A extremidade esquerda permanece fixa durante a recarga.
+            dashFill.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, dashTrack.rect.width * ready);
             dashFill.color = unavailable ? AetherPalette.Alpha(AetherPalette.Mint,0.35f) : AetherPalette.Mint;
-            CharacterController controller = movement.GetComponent<CharacterController>();
-            string dashState = unavailable || (controller != null && !controller.isGrounded) ? "INDISPONÍVEL" : movement.IsDashing ? "ATIVO" : movement.DashRemaining > 0f ? "RECARREGANDO" : "PRONTO";
+            string dashState = movement.IsDashing ? "ATIVO" : unavailable || playerController == null || !playerController.enabled || !playerController.isGrounded ? "INDISPONÍVEL" : movement.DashRemaining > 0f ? "RECARREGANDO" : "DISPONÍVEL";
             Set(dashText,"DASH [C]  ·  " + dashState);
         }
         bool unlocked = QuestFlags.HasLightPulse && beam != null;
@@ -168,7 +174,7 @@ public sealed class AetherHud : MonoBehaviour
             float total = beam.NormalizedEnergy * energySegments.Length;
             for (int i = 0; i < energySegments.Length; i++) { SetFill(energySegments[i],Mathf.Clamp01(total - i)); energySegments[i].color = energyColor; }
             string stateText = unavailable ? "INDISPONÍVEL" : beam.IsChanneling ? "CANALIZANDO" : beam.IsReady ? (beam.IsFull ? "PRONTO" : "DISPONÍVEL") : beam.Energy <= 0f ? "ESGOTADO" : "RECARREGANDO";
-            Set(energyText,(solarActive ? "SOLAR BEAM" : "LIGHTBEAM") + " [Q]  ·  " + stateText);
+            Set(energyText,(solarActive ? "SOLAR BEAM" : "LIGHTBEAM") + " [Q]  " + Mathf.RoundToInt(beam.NormalizedEnergy * 100f) + "%  ·  " + stateText);
         }
         if (chapter != null)
         {
@@ -204,11 +210,61 @@ public sealed class AetherHud : MonoBehaviour
         if (ui == null) return;
         if (ui.panel != null)
         {
+            RectTransform panel = ui.panel.GetComponent<RectTransform>();
             Image image = ui.panel.GetComponent<Image>();
-            if (image != null) { image.color = AetherPalette.Alpha(AetherPalette.Void,0.94f); image.raycastTarget = false; }
+            if (image != null) { image.color = Color.clear; image.raycastTarget = false; }
+            if (panel != null && panel.Find("AetherDialogueFrame") == null)
+            {
+                panel.anchorMin = new Vector2(0.16f, 0.035f);
+                panel.anchorMax = new Vector2(0.84f, 0.27f);
+                panel.offsetMin = panel.offsetMax = Vector2.zero;
+                RectTransform frame = Node(panel, "AetherDialogueFrame", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                frame.SetAsFirstSibling();
+                CutPanel(frame, "Contorno", Vector2.zero, Vector2.zero, AetherPalette.Alpha(AetherPalette.Cyan, 0.85f));
+                CutPanel(frame, "Interior", Vector2.zero, new Vector2(-6, -6), AetherPalette.Alpha(AetherPalette.Void, 0.97f));
+                RectTransform accent = Node(frame, "Faixa", new Vector2(0, 1), new Vector2(0.42f, 1), new Vector2(29, -15), new Vector2(-29, 4), new Vector2(0, 1));
+                Panel(accent, AetherPalette.Cyan);
+                RectTransform footer = Node(frame, "Rodape", new Vector2(1, 0), new Vector2(1, 0), new Vector2(-31, 13), new Vector2(170, 23), new Vector2(1, 0));
+                TMP_Text hint = footer.gameObject.AddComponent<TextMeshProUGUI>();
+                hint.font = TMP_Settings.defaultFontAsset;
+                hint.text = "[E]  CONTINUAR";
+                hint.fontSize = 16;
+                hint.color = AetherPalette.Cyan;
+                hint.alignment = TextAlignmentOptions.Right;
+                hint.raycastTarget = false;
+            }
         }
-        if (ui.nameText != null) ui.nameText.color = AetherPalette.Cyan;
-        if (ui.lineText != null) ui.lineText.color = AetherPalette.White;
+        if (ui.nameText != null)
+        {
+            ui.nameText.color = AetherPalette.Cyan;
+            SetDialogueTextRect(ui.nameText.rectTransform, new Vector2(.06f, .69f), new Vector2(.90f, .91f));
+        }
+        if (ui.lineText != null)
+        {
+            ui.lineText.color = AetherPalette.White;
+            SetDialogueTextRect(ui.lineText.rectTransform, new Vector2(.06f, .19f), new Vector2(.94f, .66f));
+        }
+    }
+    private static void CutPanel(RectTransform parent, string name, Vector2 position, Vector2 size, Color color)
+    {
+        RectTransform rect = Node(parent, name, Vector2.zero, Vector2.one, position, size);
+        AetherShape shape = rect.gameObject.AddComponent<AetherShape>();
+        shape.geometry = AetherShape.Geometry.CutPanel;
+        shape.color = color;
+        shape.raycastTarget = false;
+    }
+    private static void AddHudFrame(RectTransform parent, Color accent)
+    {
+        RectTransform frame = Node(parent, "Moldura", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        frame.SetAsFirstSibling();
+        CutPanel(frame, "Borda", Vector2.zero, Vector2.zero, AetherPalette.Alpha(accent, 0.8f));
+        CutPanel(frame, "Fundo", Vector2.zero, new Vector2(-4, -4), AetherPalette.Alpha(AetherPalette.Void, 0.94f));
+    }
+    private static void SetDialogueTextRect(RectTransform rect, Vector2 min, Vector2 max)
+    {
+        rect.anchorMin = min;
+        rect.anchorMax = max;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
     }
     private static RectTransform Node(Transform parent,string name,Vector2 amin,Vector2 amax,Vector2 pos,Vector2 size,Vector2? pivot = null)
     {

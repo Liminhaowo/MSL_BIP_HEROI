@@ -79,6 +79,11 @@ public static class Revision21Setup
     [MenuItem("BipRPG/Revisão 2.1/Configurar alerta do pátio")]
     public static void ConfigurePatrolAlert()
     {
+        if (GameObject.Find("AetherWorldExpansion") != null)
+        {
+            Debug.LogWarning("A expansão já possui grupos de alerta por área; a configuração antiga foi ignorada.");
+            return;
+        }
         GameObject patio = GameObject.Find("Zona2_Patio");
         Transform patrol = patio != null ? patio.transform.Find("Sentinelas_Rubras") : null;
         if (patrol == null)

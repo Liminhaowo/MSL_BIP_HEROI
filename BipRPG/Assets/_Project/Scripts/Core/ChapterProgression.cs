@@ -11,6 +11,7 @@ public sealed class ChapterProgression : MonoBehaviour
     public int DefeatedSentinels => defeated.Count;
     public bool SolarUnlocked { get; private set; }
     public bool ForgeAccessible => SolarUnlocked && Stage != ChapterStage.PlayerDefeated;
+    public bool CanWakeBoss => ForgeAccessible && (!portalRequired || forgeReached);
     public bool GameplayLocked => Stage == ChapterStage.VictorySequence || Stage == ChapterStage.ChapterCompleted || Stage == ChapterStage.PlayerDefeated;
     private readonly HashSet<Health> defeated = new HashSet<Health>();
     private readonly List<Health> originalSentinels = new List<Health>();
@@ -21,6 +22,10 @@ public sealed class ChapterProgression : MonoBehaviour
     private SolarAwakening solar;
     private ChapterStatistics statistics;
     private float solarNoticeUntil;
+    private bool portalRequired;
+    private bool forgeReached;
+    public void RegisterForgePortal() { portalRequired = true; }
+    public void MarkForgeReached() { if (ForgeAccessible) forgeReached = true; }
     public void AnnounceSolar() { solarNoticeUntil = Time.time + 2f; }
 
     public void Initialize(Health playerHealth, BossController bossController)
@@ -32,6 +37,9 @@ public sealed class ChapterProgression : MonoBehaviour
         statistics = gameObject.GetComponent<ChapterStatistics>();
         if (statistics == null) statistics = gameObject.AddComponent<ChapterStatistics>();
         statistics.Initialize(player);
+        AetherSoundscape soundscape = GetComponent<AetherSoundscape>();
+        if (soundscape == null) soundscape = gameObject.AddComponent<AetherSoundscape>();
+        soundscape.Initialize(player);
         if (GetComponent<ChapterMenus>() == null) gameObject.AddComponent<ChapterMenus>();
         QuestFlags.HasLightPulse = false;
         QuestFlags.BossDefeated = false;
@@ -181,7 +189,7 @@ public sealed class ChapterProgression : MonoBehaviour
                 case ChapterStage.Introduction: return "Encontre Arcano Lumen.";
                 case ChapterStage.SentinelTrial: return $"A Provação Rubra — Sentinelas: {DefeatedSentinels}/6";
                 case ChapterStage.ReturnToLumen: return "Retorne ao Arcano Lumen.";
-                case ChapterStage.ForgeUnlocked: return "Entre na Forja Imperial.";
+                case ChapterStage.ForgeUnlocked: return portalRequired && !forgeReached ? "Suba e ative o portal para a Forja." : "Entre na Forja Imperial.";
                 case ChapterStage.BossEncounter: return "Derrote o Imperador Rubro.";
                 case ChapterStage.VictorySequence: return "Imperador Rubro derrotado!";
                 case ChapterStage.ChapterCompleted: return "Capítulo concluído.";
